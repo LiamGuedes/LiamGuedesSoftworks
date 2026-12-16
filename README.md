@@ -43,14 +43,21 @@ design-system/
 ├── themes/
 │   ├── grafite.css         paleta base e tokens semânticos de cor
 │   └── grafite-oliva.css   destaque oliva + modo claro
+├── brand/                  logo em SVG (um caminho, cor por token) e favicon
 ├── components.css          botão, link, header, seletor de idioma, tags, rodapé
 ├── effects.css / .js       vidro, borda que brilha, 3D nos cards
-└── pixel-waves.js          a animação do hero
+├── pixel-waves.js          a animação do hero
+├── nav-island.css / .js    navbar em pílula que vira uma ilha ao rolar
+├── wa-fab.css / .js        botão flutuante do WhatsApp
+├── smooth-scroll.js        scroll com inércia (Lenis, em vendor/)
+└── vendor/                 Lenis 1.3.31, licença MIT
 ```
 
 **Por que tokens semânticos.** Os componentes nunca usam uma cor direto. Eles usam `--color-accent`, `--color-text-muted` ou `--color-surface`. É a mesma ideia de um asset catalog com cores nomeadas no iOS. Para chegar nesta paleta, eu testei mais de dez variações (rubi, creme, neon, aurora e nove cores de destaque), e cada troca foi só um arquivo de tema, sem mexer em nenhum componente.
 
 **Por que modo claro e escuro com um atributo.** O modo claro é só um bloco `:root[data-mode="light"]` que redefine os mesmos tokens. Os componentes não sabem em qual modo estão, e é por isso que os dois modos ficam consistentes sem duplicar estilos.
+
+**Por que o logo é uma máscara.** Vetorizei o monograma LG num único caminho SVG e uso ele como `mask-image`, pintado por um token. Assim o mesmo arquivo serve para o modo escuro (oliva) e o claro (oliva escuro, para manter contraste sobre o branco) sem ter duas versões do logo. O favicon faz o mesmo com `prefers-color-scheme`.
 
 **Por que raios pequenos.** A escala de raios vai de 4 a 14 px, com 8 px para botões e controles. Cantos grandes e cápsulas deixam a interface com cara de brinquedo, e eu queria algo mais sóbrio e profissional. As maquetes de iPhone e os ícones dos apps mantêm o formato real, porque ali o raio é do objeto, não do sistema.
 

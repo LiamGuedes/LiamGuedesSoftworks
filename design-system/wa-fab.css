@@ -1,0 +1,27 @@
+
+/* =========================================================
+   WhatsApp FAB
+   A floating action button with the WhatsApp glyph, bottom right.
+   Olive glass like .pill; the label slides out on hover and focus.
+   ========================================================= */
+.wa-fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,calc(env(safe-area-inset-bottom) + 12px));z-index:55;
+  display:inline-flex;align-items:center;gap:0;height:56px;min-width:56px;padding:0 16px;border-radius:var(--radius-pill);
+  background:var(--btn-bg,var(--color-accent));color:var(--btn-text,var(--color-on-accent));border:1px solid var(--btn-border,transparent);
+  box-shadow:inset 0 1px 0 var(--btn-highlight,transparent),0 14px 34px -12px rgb(0 0 0/.55);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  font:600 15px var(--font-sans);letter-spacing:-.01em;text-decoration:none;
+  transition:background .2s,transform .5s var(--ni-spring,cubic-bezier(.2,1.4,.4,1)),opacity .4s;
+  transform:translateY(0) scale(1)}
+.wa-fab:hover{background:var(--btn-bg-hover,var(--color-accent-strong));text-decoration:none;color:var(--btn-text,var(--color-on-accent))}
+.wa-fab:active{transform:scale(.94);transition-duration:.12s}
+.wa-fab:focus-visible{outline:3px solid var(--color-accent);outline-offset:4px}
+.wa-fab svg{width:24px;height:24px;flex:none;fill:currentColor}
+.wa-fab-label{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .5s var(--ni-spring-soft,ease),opacity .25s,margin .5s var(--ni-spring-soft,ease)}
+.wa-fab:focus-visible .wa-fab-label{max-width:12em;opacity:1;margin-left:10px}
+@media (hover:hover){.wa-fab:hover .wa-fab-label{max-width:12em;opacity:1;margin-left:10px}}
+/* Enters after the page settles */
+.js .wa-fab:not(.in){opacity:0;transform:translateY(24px) scale(.8)}
+@media (prefers-reduced-motion:reduce){.wa-fab,.wa-fab-label{transition:none!important}.js .wa-fab:not(.in){transform:none}}
+@media print{.wa-fab{display:none}}
+/* Keep the last line of the page clear of the button */
+body:has(.wa-fab) footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}

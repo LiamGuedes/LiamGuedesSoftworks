@@ -7,7 +7,7 @@
 
 /* pinned story */
 .story{position:relative;height:300vh;margin-top:clamp(24px,4vw,48px)}
-.pin{position:sticky;top:52px;height:calc(100vh - 52px);display:grid;place-items:center;overflow:hidden}
+.pin{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
 .scene{position:relative;width:min(1000px,100%);height:min(560px,76%);margin-bottom:12vh}
 .dev{position:absolute;left:50%;top:50%;transform-origin:center}
 .phone{width:clamp(180px,19vw,240px);aspect-ratio:9/19.3;border-radius:clamp(36px,4.4vw,52px);background:#1d1d1f;padding:clamp(8px,1vw,12px);box-shadow:0 2px 0 1px #3a3a3c inset,0 40px 80px -30px rgb(0 0 0/.45),0 0 0 1px #c7c7cc;

@@ -1,0 +1,57 @@
+
+/* =========================================================
+   Nav island
+   A floating pill navbar. After the hero it shrinks into a Dynamic Island
+   that names the current section; hover, focus or tap opens it again.
+   Markup: header.nav-island > .ni-shell > (.bar + button.ni-compact)
+   ========================================================= */
+:root{
+  --ni-spring:linear(0,.032,.115,.232,.365,.504,.638,.76,.866,.953,1.02,1.07,1.102,1.12,1.126,1.123,1.113,1.099,1.082,1.064,1.047,1.032,1.018,1.007,.998,.992,.987,.985,.984,.984,.986,.987,.989,.992,.994,.996,1);
+  --ni-spring-soft:linear(0,.034,.118,.229,.351,.473,.586,.687,.773,.844,.901,.944,.976,.999,1.014,1.023,1.027,1.028,1.027,1.025,1.022,1.018,1.015,1.012,1.009,1.006,1.004,1.003,1.002,1.001,1);
+  --ni-top:12px;
+  --ni-h:56px;
+  --ni-island-h:44px;
+}
+header.nav-island{position:fixed;inset:var(--ni-top) 0 auto;z-index:50;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+.ni-shell{position:relative;pointer-events:auto;margin-inline:auto;width:min(var(--layout-max),100% - 24px);height:var(--ni-h);border-radius:var(--radius-pill);
+  background:var(--color-header);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.06),0 0 0 1px var(--color-border),0 12px 32px -16px rgb(0 0 0/.5);
+  transition:width .75s var(--ni-spring-soft),height .6s var(--ni-spring-soft),background-color .35s,box-shadow .35s}
+.ni-shell .bar{height:100%;min-height:0;max-width:none;padding:0 8px 0 18px;transition:opacity .25s .12s,filter .3s .1s}
+.ni-shell nav a{border-radius:var(--radius-pill)}
+.ni-shell nav a[aria-current]{color:var(--color-text)}
+.ni-shell .pill.sm{border-radius:var(--radius-pill)}
+.ni-shell .lang,.ni-shell .lang button{border-radius:var(--radius-pill)}
+
+/* The compact island: always black, like the hardware it borrows from */
+.ni-compact{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 16px 0 12px;border:0;border-radius:inherit;background:none;color:#fff;
+  font:600 14px var(--font-sans);letter-spacing:-.01em;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.ni-compact .logo-mark{width:24px;height:24px;--logo-color:var(--olive)}
+.ni-label{white-space:nowrap;display:inline-block;transition:transform .5s var(--ni-spring),opacity .2s}
+.ni-label.swap{transform:translateY(60%);opacity:0;transition:none}
+.ni-dot{width:7px;height:7px;border-radius:50%;background:var(--olive);margin-left:auto;box-shadow:0 0 0 3px rgb(var(--olive-rgb)/.18)}
+.ni-measure{position:absolute;visibility:hidden;white-space:nowrap;font:600 14px var(--font-sans);letter-spacing:-.01em;pointer-events:none}
+
+.nav-island.is-island .ni-shell{width:var(--ni-iw,220px);height:var(--ni-island-h);background:#000;box-shadow:0 0 0 1px rgb(255 255 255/.08),0 14px 34px -14px rgb(0 0 0/.7)}
+.nav-island.is-island .bar{opacity:0;visibility:hidden;filter:blur(4px);transition:opacity .12s,filter .12s,visibility 0s .12s}
+.nav-island.is-island .ni-compact{opacity:1;visibility:visible;transition:opacity .3s .15s,visibility 0s}
+.ni-shell{transform-origin:50% 0}
+.nav-island.is-island .ni-shell{transition:width .75s var(--ni-spring),height .6s var(--ni-spring),background-color .25s,box-shadow .35s}
+
+/* Light mode: the island keeps the navbar's light glass instead of turning black */
+:root[data-mode="light"] .nav-island.is-island .ni-shell{background:var(--color-header);box-shadow:inset 0 1px 0 rgb(255 255 255/.7),0 0 0 1px var(--color-border),0 12px 32px -16px rgb(31 34 40/.3)}
+:root[data-mode="light"] .ni-compact{color:var(--color-text)}
+:root[data-mode="light"] .ni-compact .logo-mark{--logo-color:var(--olive-dark)}
+
+/* Mobile: opening the island reveals the section links as a card */
+@media (max-width:860px){
+  .ni-shell .bar{padding:0 6px 0 14px}
+  .nav-island.is-open .ni-shell{height:auto;border-radius:22px}
+  .nav-island.is-open .bar{flex-wrap:wrap;padding:6px 6px 10px 14px;row-gap:0}
+  .nav-island.is-open nav{display:block;order:3;flex-basis:100%;margin:2px 0 0}
+  .nav-island.is-open nav ul{flex-direction:column;gap:0}
+  .nav-island.is-open nav a{font-size:17px;padding:0 4px;color:var(--color-text);border-top:1px solid var(--color-border);border-radius:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .ni-shell,.ni-shell .bar,.ni-compact,.ni-label{transition:none!important}
+}

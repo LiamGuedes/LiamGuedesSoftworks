@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Design system reference for the LiamGuedes portfolio site: color tokens with swatches for the Grafite Oliva theme in dark and light mode, type scale, spacing, radius, shadows, motion, and live examples of the components such as buttons, links, language toggle, tags, carousel controls, header and footer. A style guide or component library page.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="foundations.css">
 <link rel="stylesheet" href="themes/grafite.css">
 <link rel="stylesheet" href="themes/grafite-oliva.css">
@@ -14,6 +15,9 @@
 <link rel="stylesheet" href="effects.css">
 <style>
 /* Documentation page layout only */
+.brand-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:20px}
+.brand-tile{display:flex;flex-direction:column;align-items:center;gap:14px;padding:32px 16px 20px;border-radius:var(--radius-lg);box-shadow:0 0 0 1px var(--color-border);color:#fff;font-size:13px;font-weight:500}
+.brand-tile .logo-mark{width:96px;height:96px}
 .doc{padding-block:48px 96px}
 .doc>section{padding-block:56px;border-top:1px solid var(--color-border)}
 .doc>section:first-of-type{border-top:0}
@@ -49,7 +53,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
-<header><div class="wrap bar"><a class="logo" href="../index.html"><i aria-hidden="true"></i>LiamGuedes</a><nav aria-label="Seções"><ul><li><a href="#cores">Cores</a></li><li><a href="#tipografia">Tipografia</a></li><li><a href="#espaco">Espaço</a></li><li><a href="#componentes">Componentes</a></li></ul></nav></div></header>
+<header><div class="wrap bar"><a class="logo" href="../index.html"><i aria-hidden="true"></i>LiamGuedes</a><nav aria-label="Seções"><ul><li><a href="#marca">Marca</a></li><li><a href="#cores">Cores</a></li><li><a href="#tipografia">Tipografia</a></li><li><a href="#espaco">Espaço</a></li><li><a href="#componentes">Componentes</a></li></ul></nav></div></header>
 <main id="main" class="wrap doc">
   <section>
     <p class="eyebrow">Design system</p>
@@ -57,6 +61,18 @@
     <p class="sub">Fundações e componentes que o site consome. Tema Grafite Oliva. Troque o modo para ver os mesmos componentes no claro e no escuro.</p>
     <div class="themes" role="group" aria-label="Modo"><button type="button" data-t="dark" aria-pressed="true">Escuro</button><button type="button" data-t="light" aria-pressed="false">Claro</button></div>
     <p class="note" style="margin-top:20px">Arquivos: <code>foundations.css</code> (tipografia, espaço, raios, sombras, movimento, layout e estilos base), <code>themes/grafite.css</code> e <code>themes/grafite-oliva.css</code> (cores, modo claro e escuro), <code>effects.css</code>, <code>effects.js</code> e <code>pixel-waves.js</code> (efeitos), <code>components.css</code> (componentes). Ordem de carregamento: fundações, tema, componentes, estilos da página.</p>
+  </section>
+
+  <section id="marca" aria-labelledby="h-m">
+    <h2 id="h-m">Marca</h2>
+    <p class="note">O monograma LG dentro de um círculo de pincel. É um único caminho vetorial em <code>brand/logo.svg</code>, pintado com <code>currentColor</code>. No site ele entra como máscara (<code>.logo-mark</code>), então a cor vem sempre de um token: <code>--color-accent-strong</code> por padrão, ou <code>--logo-color</code> para sobrescrever. No escuro fica oliva <code>#A4AD5E</code>; no claro, oliva escuro <code>#697046</code>, para manter contraste de 3:1 ou mais sobre o branco.</p>
+    <div class="brand-row">
+      <div class="brand-tile" style="background:#17191e;--logo-color:#a4ad5e"><span class="logo-mark" aria-hidden="true"></span><span>Escuro · oliva</span></div>
+      <div class="brand-tile" style="background:#ffffff;color:#1f2228;--logo-color:#697046"><span class="logo-mark" aria-hidden="true"></span><span>Claro · oliva escuro</span></div>
+      <div class="brand-tile" style="background:#a4ad5e;color:#1f2228;--logo-color:#1f2228"><span class="logo-mark" aria-hidden="true"></span><span>Sobre oliva · grafite</span></div>
+      <div class="brand-tile" style="background:#1f2228;--logo-color:#ffffff"><span class="logo-mark" aria-hidden="true"></span><span>Monocromático</span></div>
+    </div>
+    <p class="note" style="margin-top:16px">Arquivos: <code>brand/logo.svg</code> (cor via CSS), <code>brand/favicon.svg</code> (troca de cor com o tema do sistema), <code>img/apple-touch-icon.png</code> (180 px) e <code>img/og-image.png</code> (1200 × 630, para links compartilhados). Área de respiro mínima: um quarto da largura do logo. Tamanho mínimo: 16 px.</p>
   </section>
 
   <section id="cores" aria-labelledby="h-c">

@@ -14,11 +14,13 @@ O site consome tudo daqui. Abra `index.html` nesta pasta para ver a documentaç�
 <link rel="stylesheet" href="css/site-theme.css">     <!-- ajustes da página -->
 <link rel="stylesheet" href="design-system/nav-island.css">
 <link rel="stylesheet" href="design-system/wa-fab.css">
+<link rel="stylesheet" href="design-system/liquid-glass.css">
 <link rel="stylesheet" href="design-system/vendor/lenis.css">
 <script src="design-system/effects.js" defer></script>
 <script src="design-system/pixel-waves.js" defer></script>
 <script src="design-system/nav-island.js" defer></script>
 <script src="design-system/wa-fab.js" defer></script>
+<script src="design-system/liquid-glass.js" defer></script>
 <script src="design-system/vendor/lenis.min.js" defer></script>
 <script src="design-system/smooth-scroll.js" defer></script>
 ```
@@ -105,7 +107,7 @@ Uso o Lenis (MIT, em `vendor/`) para dar inércia à rolagem com mouse e trackpa
 
 ## Onda no hero (`pixel-waves.js`)
 
-Clicar no fundo do hero ou em um dos botões dele joga uma pedra na água: uma onda sai do ponto do clique e empurra os pontos, que acendem enquanto ela passa e somem aos poucos. Pelo teclado, Enter ou espaço num botão do hero soltam a onda a partir do centro do botão. Qualquer parte da página pode pedir uma onda com `document.dispatchEvent(new CustomEvent('lg:ripple', { detail: { x, y } }))`. Com movimento reduzido, não há onda.
+Clicar no fundo do hero ou em um dos botões dele joga uma pedra na água: uma onda sai do ponto do clique e empurra os pontos, que acendem enquanto ela passa e somem aos poucos. Pelo teclado, Enter ou espaço num botão do hero soltam a onda a partir do centro do botão. Qualquer parte da página pode pedir uma onda com `document.dispatchEvent(new CustomEvent('lg:ripple', { detail: { x, y } }))`. Passar o mouse, ou arrastar o dedo, deixa um rastro de ondas pequenas, como encostar na água. O campo tem cerca de 11 mil pontos, e tudo que depende só da posição de cada ponto é calculado uma vez, quando a tela muda de tamanho. Assim, cada quadro só calcula o que se move. Com movimento reduzido, não há onda.
 
 ## Modo claro e escuro (`.mode-btn`)
 
@@ -114,4 +116,18 @@ Um botão redondo na navbar, com uma lua no modo escuro e um sol no claro. Os í
 ## Chamada de disponibilidade (`.avail`)
 
 Um link discreto acima do título do hero, com um ponto oliva pulsando, que leva até o contato. Ao passar o mouse, ele ganha o mesmo brilho dos botões.
+
+## Liquid glass (`liquid-glass.css` / `.js`)
+
+Basta adicionar a classe `.lq` a um controle. Ele ganha um corpo de vidro fosco, um brilho interno no topo, uma borda que acende onde o ponteiro está e um toque elástico ao pressionar. Uso nos botões principais, no botão do WhatsApp, na navbar e no botão de sol e lua.
+
+No Chrome e no Edge, o fundo também é refratado nas bordas por uma lente em SVG: um mapa de deslocamento gerado em canvas, no formato de squircle, aplicado com `backdrop-filter: url(#lq-lens)`. Safari e Firefox não aceitam `url()` nesse filtro, então mostram a versão fosca, que continua bonita. O texto mantém as cores dos botões, então o contraste AA não muda. Quem pede menos transparência no sistema recebe superfícies sólidas, e com movimento reduzido o toque elástico é desligado.
+
+### Botões em cápsula e vidro verde
+
+Os botões usam `--radius-button` (cápsula, no estilo da Apple), enquanto cartões e superfícies continuam na escala de raios pequenos. O vidro do `.lq` tem um leve tom oliva por cima da cor de cada controle, com a borda e o brilho também puxando para o verde, e foi ajustado separadamente para o modo claro e o escuro. O texto dos botões mantém contraste AA nos dois.
+
+### Abertura da página
+
+A página sempre abre no topo, no hero: a restauração de rolagem do navegador está desligada, um `#âncora` no endereço é ignorado ao carregar e o scroll suave também começa do zero.
 

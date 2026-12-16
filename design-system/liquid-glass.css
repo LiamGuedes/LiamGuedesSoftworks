@@ -1,0 +1,40 @@
+
+/* =========================================================
+   Liquid glass
+   Add .lq to a control. It gets a frosted body, an inner sheen, a rim of light
+   that follows the pointer and an elastic press. In Chromium the backdrop is
+   also refracted at the edges through an SVG lens (liquid-glass.js adds
+   html.lq-refract); Safari and Firefox keep the frosted version.
+   ========================================================= */
+:root{
+  --lq-spring:linear(0,.032,.115,.232,.365,.504,.638,.76,.866,.953,1.02,1.07,1.102,1.12,1.126,1.123,1.113,1.099,1.082,1.064,1.047,1.032,1.018,1.007,.998,.992,.987,.985,.984,.984,.986,.987,.989,.992,.994,.996,1);
+  --lq-rim:rgb(255 255 255/.7);
+  --lq-sheen:rgb(255 255 255/.14);
+  --lq-shadow:0 10px 28px -12px rgb(0 0 0/.55);
+}
+:root{--lq-tint-a:rgb(var(--olive-rgb)/.16);--lq-tint-b:rgb(var(--olive-rgb)/.06);--lq-edge:rgb(var(--olive-rgb)/.35)}
+:root[data-mode="light"]{--lq-rim:rgb(255 255 255/1);--lq-sheen:rgb(255 255 255/.55);--lq-shadow:0 10px 26px -14px rgb(63 67 39/.35);
+  --lq-tint-a:rgb(var(--olive-rgb)/.2);--lq-tint-b:rgb(var(--olive-rgb)/.08);--lq-edge:rgb(105 112 70/.35)}
+
+/* Greenish glass: an olive tint layered over the background colour of each control */
+.lq{position:relative;isolation:isolate;background-image:linear-gradient(170deg,var(--lq-tint-a),var(--lq-tint-b));
+  -webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.2),inset 0 -1px 1px rgb(255 255 255/.06),inset 0 0 0 1px var(--lq-edge),var(--lq-shadow)}
+.lq-refract .lq{-webkit-backdrop-filter:url(#lq-lens) blur(1.5px) saturate(175%) brightness(1.05);backdrop-filter:url(#lq-lens) blur(1.5px) saturate(175%) brightness(1.05)}
+
+/* Inner sheen: light pooling at the top of the glass */
+.lq::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(90% 70% at 50% -15%,var(--lq-sheen),transparent 65%)}
+/* Rim: a thin edge that catches the light where the pointer is */
+.lq::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;
+  background:radial-gradient(140px circle at var(--mx,50%) var(--my,-20%),var(--lq-rim),rgb(var(--olive-rgb)/.35) 45%,rgb(var(--olive-rgb)/.12) 75%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.75;transition:opacity .3s}
+.lq:hover::after,.lq:focus-visible::after{opacity:1}
+
+/* Elastic press for buttons (not for bars) */
+.lq:is(a,button){transition:transform .6s var(--lq-spring),background .2s,box-shadow .3s,opacity .4s}
+.lq:is(a,button):active{transform:scale(.95);transition-duration:.12s}
+
+@media (prefers-reduced-motion:reduce){.lq:is(a,button):active{transform:none}}
+@media (prefers-reduced-transparency:reduce){.lq{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}

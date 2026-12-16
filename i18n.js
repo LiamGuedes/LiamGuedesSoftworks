@@ -2,7 +2,7 @@
 (() => {
 const EN = {
   skip:"Skip to content", navLabel:"Main", niOpen:"Open navigation", nav1:"Services", nav2:"Projects", nav3:"Experience", nav4:"How I work", nav5:"Contact",
-  avail:"I have room for new projects. Shall we talk?",
+  avail:"Shall we talk?",
   lead:"I’m Willian Cunha, an iOS engineer with 8 years building banking apps used by millions of people. I bring the same quality, testing and accessibility to your project, from prototype to launch.",
   cta1:"Chat on WhatsApp", cta2:"See projects",
   f1:"years shipping to production", f2:"test coverage", f3:"accessibility from day one",
@@ -39,7 +39,7 @@ const EN = {
   cH1a:"Apps.", cH1b:"Websites.", cH1c:"AI.", cSub:"Built to measure by a senior engineer who answers your messages himself.",
   cOpen:"Show details", cMail:"Write an email",
   dH1:"Your next product, from prototype to launch.", dTilt:"An iPhone app and a website, the two things I build most",
-  aH1:"Apps that people enjoy using.", aSub:"Hi, I'm Willian. For eight years I've been building iPhone apps used by millions of people, and now I also make websites and custom tools. You talk to me directly, from the first sketch to launch.",
+  aH1:"Building apps people love to use.", aSub:"An app, a website or even a spreadsheet: I turn your idea into a solution tailored to your business.",
   aCap1t:"Native iOS", aCap1p:"Swift and SwiftUI, with accessibility from the first screen.",
   aCap2t:"Web", aCap2p:"Fast, responsive websites that are easy to update.",
   aCap3t:"AI", aCap3p:"Automations and products with Claude, always with human review.",

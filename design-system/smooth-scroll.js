@@ -7,6 +7,7 @@
   const lenis = new Lenis({ lerp: .1, wheelMultiplier: 1, smoothWheel: true, syncTouch: false, autoRaf: true,
     prevent: node => node.closest && !!node.closest('[data-lenis-prevent], .gal') });
   window.LGScroll = lenis;
+  lenis.scrollTo(0, { immediate: true, force: true }); // start at the hero
 
   // Anchors glide too, then move focus to the target so keyboard and screen reader users land there
   document.addEventListener('click', e => {

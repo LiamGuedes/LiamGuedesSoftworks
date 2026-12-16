@@ -50,6 +50,7 @@ design-system/
 ├── nav-island.css / .js    navbar em pílula que vira uma ilha ao rolar
 ├── wa-fab.css / .js        botão flutuante do WhatsApp
 ├── smooth-scroll.js        scroll com inércia (Lenis, em vendor/)
+├── liquid-glass.css / .js  vidro com refração, brilho na borda e toque elástico
 └── vendor/                 Lenis 1.3.31, licença MIT
 ```
 

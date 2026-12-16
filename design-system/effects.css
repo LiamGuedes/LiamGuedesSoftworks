@@ -1,0 +1,71 @@
+/* =========================================================
+   LiamGuedes Design System · Effects
+   Optional layer: neon borders, 3D tilt, glass and glow.
+   Load after components.css. Best with themes/grafite.css + themes/grafite-oliva.css.
+   Everything is static under prefers-reduced-motion.
+   ========================================================= */
+@property --fx-ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+
+/* Ambient light behind the page */
+.fx-ambient{position:relative;isolation:isolate}
+.fx-ambient::before{content:"";position:fixed;inset:-20vh -20vw auto;height:120vh;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 45% at 50% 0%,var(--glow-soft),transparent 70%),radial-gradient(30% 35% at 85% 30%,rgb(var(--glow-b-rgb)/.08),transparent 70%),radial-gradient(30% 35% at 10% 45%,rgb(var(--glow-rgb)/.07),transparent 70%)}
+.fx-ambient::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(rgb(245 244 242/.22) 1px,transparent 1px);background-size:28px 28px;
+  mask-image:radial-gradient(60% 50% at 50% 20%,#000,transparent 75%);-webkit-mask-image:radial-gradient(60% 50% at 50% 20%,#000,transparent 75%)}
+
+/* Glowing headline */
+.fx-glow-text{background:linear-gradient(180deg,var(--glow-text-from,#fff) 20%,var(--glow-b) 120%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgb(var(--glow-rgb)/.25))}
+
+/* Glass surface */
+.fx-glass{background:var(--glass)!important;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgb(255 255 255/.06),0 0 0 1px var(--glass-border)!important}
+
+/* Neon border: a light that travels around the edge */
+.fx-neon{position:relative;isolation:isolate}
+.fx-neon::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;z-index:2;
+  background:conic-gradient(from var(--fx-ang),transparent 0 62%,var(--glow-a) 75%,var(--glow-b) 82%,transparent 92%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:fx-spin 6s linear infinite;opacity:.85;transition:opacity .4s}
+.fx-neon:hover::before{opacity:1;animation-duration:2.6s}
+.fx-neon:hover{box-shadow:0 0 0 1px rgb(var(--glow-rgb)/.35),0 0 40px -6px var(--glow-soft),0 24px 60px -30px rgb(var(--glow-rgb)/.5)!important}
+@keyframes fx-spin{to{--fx-ang:360deg}}
+
+/* 3D tilt with depth and a pointer spotlight (needs effects.js) */
+.fx-tilt{transform-style:preserve-3d;transform:perspective(1000px) rotateX(var(--fx-rx,0deg)) rotateY(var(--fx-ry,0deg)) translateZ(0);transition:transform .5s var(--ease-out),box-shadow .4s}
+.fx-tilt.is-active{transition:transform .08s linear,box-shadow .4s}
+.fx-tilt>*{transform:translateZ(var(--fx-depth,0px))}
+.fx-tilt>:first-child{--fx-depth:36px}
+.fx-tilt>h3,.fx-tilt>b,.fx-tilt>div:first-child{--fx-depth:28px}
+.fx-tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:0;transition:opacity .3s;
+  background:radial-gradient(360px circle at var(--fx-mx,50%) var(--fx-my,50%),rgb(255 255 255/.09),transparent 60%)}
+.fx-tilt.is-active::after{opacity:1}
+
+/* Neon button */
+.fx-btn{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 var(--btn-highlight,rgb(255 255 255/.25)),0 8px 30px -10px rgb(var(--glow-rgb)/.55)}
+.fx-btn:hover{box-shadow:inset 0 1px 0 var(--btn-highlight,rgb(255 255 255/.25)),0 10px 36px -8px rgb(var(--glow-rgb)/.7)}
+.fx-btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgb(255 255 255/.22) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease-out)}
+.fx-btn:hover::before{transform:translateX(120%)}
+
+@media (prefers-reduced-motion:reduce){
+  .fx-neon::before{animation:none;background:linear-gradient(135deg,var(--glow-a),transparent 40%,transparent 60%,var(--glow-b))}
+  .fx-tilt{transform:none!important}.fx-tilt>*{transform:none}
+  .fx-btn::before{display:none}
+}
+
+/* Horizon: a glowing arc of light behind the hero */
+.fx-horizon{position:absolute;left:50%;bottom:-72vw;width:150vw;height:80vw;transform:translateX(-50%);border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(closest-side,#060407 92%,transparent 100%);
+  box-shadow:0 -2px 0 0 rgb(var(--glow-rgb)/.55),0 -18px 60px -6px rgb(var(--glow-rgb)/.45),0 -60px 160px 10px rgb(var(--glow-rgb)/.18);
+  animation:fx-rise 1.6s var(--ease-out) both}
+@keyframes fx-rise{from{opacity:0;transform:translateX(-50%) translateY(8vw)}}
+@media (prefers-reduced-motion:reduce){.fx-horizon{animation:none}}
+
+/* Pixel waves canvas (needs pixel-waves.js). A soft veil keeps the headline readable. */
+.fx-waves{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.fx-waves-light{position:absolute;inset:-10%;z-index:-3;pointer-events:none;
+  background:var(--wave-light,radial-gradient(45% 50% at 18% 78%,rgb(42 53 255/.55),transparent 70%),radial-gradient(40% 45% at 86% 18%,rgb(90 107 255/.45),transparent 70%),radial-gradient(22% 22% at 30% 22%,rgb(255 122 107/.35),transparent 70%),radial-gradient(22% 22% at 88% 58%,rgb(166 108 255/.35),transparent 70%));
+  animation:fx-drift 18s ease-in-out infinite alternate}
+@keyframes fx-drift{to{transform:translate3d(2%,-3%,0) rotate(6deg) scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.fx-waves-light{animation:none}}
+.fx-waves-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(34% 30% at 50% 48%,rgb(var(--veil-rgb,var(--bg-rgb,5 6 43))/.8) 0%,rgb(var(--veil-rgb,var(--bg-rgb,5 6 43))/.45) 55%,transparent 100%),linear-gradient(180deg,transparent 70%,var(--color-bg))}

@@ -1,28 +1,144 @@
-# LiamGuedes Softworks · liamguedes.com
+# LiamGuedes · liamguedes.com
 
-Site pessoal e de serviços freelance de Willian Cunha (LiamGuedes). Uma página, bilíngue (PT/EN), HTML/CSS/JS puro, sem build e sem dependências.
+> Sou Willian Cunha, engenheiro iOS sênior com oito anos de produção em apps usados por milhões de pessoas. Este repositório é o meu site de portfólio e de serviços freelance, e também uma amostra de como eu trabalho: decisões pequenas, bem justificadas, e nada que o produto não precise.
+
+**Português e inglês · uma página · HTML, CSS e JavaScript puros · zero dependências de build**
+
+---
+
+## Resumo
+
+| | |
+|---|---|
+| **O que é** | Uma página bilíngue que apresenta meus serviços (apps mobile, web, IA e acessibilidade), os apps em que trabalhei, meu projeto em destaque e minha experiência. |
+| **Stack** | HTML semântico, CSS com custom properties e JavaScript vanilla. Sem framework, bundler ou `node_modules`. |
+| **Peso** | Cerca de 67 KB de código sem compressão, mais cerca de 50 KB de imagens em WebP. |
+| **Design** | Um design system próprio, em camadas: fundações, tema, componentes e efeitos. |
+| **Tema** | Grafite Oliva: cinzas frios e um único destaque oliva, com modo escuro e claro. |
+| **Acessibilidade** | Todos os pares de texto passam no WCAG 2.1 AA, todo o movimento respeita "reduzir movimento", alvos de toque têm 44 px e a navegação funciona inteira pelo teclado. |
+| **Hospedagem** | GitHub Pages com domínio próprio. |
+
+---
+
+## Por que sem framework
+
+É uma página só, com conteúdo que muda pouco. React, Next ou um gerador de site estático trariam build, dependências para manter e JavaScript que o visitante pagaria para baixar, sem resolver nenhum problema real aqui. Escolhi a plataforma: HTML que já chega pronto do servidor, CSS moderno para quase todo o visual e JavaScript só onde há interação de verdade.
+
+Na prática, isso significa:
+- nada para atualizar no ano que vem, porque não existe `package.json`;
+- primeira pintura rápida, porque o conteúdo está no HTML e não depende de hidratação;
+- um deploy que é só um push.
+
+Tenho experiência com React, Flutter e React Native, e uso quando o projeto pede. Aqui, não pedia.
+
+---
+
+## Design system
+
+Organizei o visual como faria num app grande: um design system em camadas, em que cada camada só conhece a anterior.
+
+```
+design-system/
+├── foundations.css        tipografia, espaço, raios, sombras, movimento, layout
+├── themes/
+│   ├── grafite.css         paleta base e tokens semânticos de cor
+│   └── grafite-oliva.css   destaque oliva + modo claro
+├── components.css          botão, link, header, seletor de idioma, tags, rodapé
+├── effects.css / .js       vidro, borda que brilha, 3D nos cards
+└── pixel-waves.js          a animação do hero
+```
+
+**Por que tokens semânticos.** Os componentes nunca usam uma cor direto. Eles usam `--color-accent`, `--color-text-muted` ou `--color-surface`. É a mesma ideia de um asset catalog com cores nomeadas no iOS. Para chegar nesta paleta, eu testei mais de dez variações (rubi, creme, neon, aurora e nove cores de destaque), e cada troca foi só um arquivo de tema, sem mexer em nenhum componente.
+
+**Por que modo claro e escuro com um atributo.** O modo claro é só um bloco `:root[data-mode="light"]` que redefine os mesmos tokens. Os componentes não sabem em qual modo estão, e é por isso que os dois modos ficam consistentes sem duplicar estilos.
+
+**Por que raios pequenos.** A escala de raios vai de 4 a 14 px, com 8 px para botões e controles. Cantos grandes e cápsulas deixam a interface com cara de brinquedo, e eu queria algo mais sóbrio e profissional. As maquetes de iPhone e os ícones dos apps mantêm o formato real, porque ali o raio é do objeto, não do sistema.
+
+A documentação viva fica em [`design-system/index.html`](design-system/index.html): as amostras de cor são lidas dos tokens do tema ativo, então a documentação nunca fica desatualizada.
+
+---
+
+## A paleta: Grafite Oliva
+
+| Papel | Cor |
+|---|---|
+| Fundo escuro | `#17191E` e `#1F2228` |
+| Superfícies e cinzas | `#6B6F77`, `#BFC2C7` e `#E7E8EA` |
+| Texto | `#FFFFFF` no escuro e `#1F2228` no claro |
+| Destaque | Oliva `#A4AD5E` |
+
+Escolhi uma base neutra para o conteúdo e os apps aparecerem mais do que a moldura, e **um único destaque**, usado com parcimônia em botões, links, bordas e brilhos. O oliva foi a cor que melhor conversou com os cinzas frios sem competir com os ícones coloridos dos apps.
+
+Cada par de texto e fundo foi verificado no contraste. Onde o oliva puro não alcança 4,5:1 (texto sobre branco, por exemplo), o tema usa um tom mais escuro da mesma cor, como `#697046` e `#3F4327`, em vez de abrir mão da acessibilidade.
+
+---
+
+## O hero animado
+
+O hero é um campo de alguns milhares de círculos desenhados em `<canvas>`, que se curvam em ondas ao redor do título e se afastam do cursor.
+
+As escolhas de performance:
+- **Sprites em vez de `arc()`.** Cada cor da paleta vira um círculo pré-renderizado num canvas fora da tela, e cada ponto é desenhado com `drawImage`, que custa bem menos que montar um caminho por ponto.
+- **Pausa quando ninguém vê.** Um `IntersectionObserver` para o loop quando o hero sai da tela, e o `visibilitychange` para quando a aba fica em segundo plano.
+- **Limites:** cerca de 40 quadros por segundo e densidade de pixel limitada a 2x, para telas Retina não multiplicarem o custo à toa.
+- **As cores vêm do tema.** O script lê o token `--wave-colors`, então trocar de modo recolore as ondas sem tocar no JavaScript.
+- **Centro calmo:** a energia das ondas cai perto do título, e uma camada suave por trás mantém o texto legível.
+
+Com "reduzir movimento" ativo, o hero desenha um único quadro parado.
+
+---
+
+## Efeitos
+
+Quis uma interface com profundidade, inspirada na sensação de material da Apple, sem virar um parque de diversões.
+
+- **Botões de vidro:** fundo oliva translúcido com `backdrop-filter`, borda fina, um brilho de 1 px no topo e um reflexo que atravessa o botão no hover.
+- **Borda que brilha:** um `conic-gradient` com o ângulo registrado via `@property`, o que permite animar o ângulo só com CSS, sem JavaScript.
+- **3D nos cards:** a inclinação segue o ponteiro, com profundidade por `translateZ`. Só liga com mouse ou trackpad (`pointer: fine`), nunca no toque, onde atrapalharia a rolagem.
+- **Scroll:** a história fixa com o iPhone e o navegador, as palavras que acendem e a contagem dos números são variáveis CSS atualizadas dentro de um único `requestAnimationFrame` por rolagem.
+
+Todos os efeitos ficam estáticos com `prefers-reduced-motion`.
+
+---
+
+## Acessibilidade
+
+Acessibilidade é parte do meu trabalho no iOS, com VoiceOver, Dynamic Type e WCAG, e aqui segui o mesmo padrão:
+
+- contraste AA verificado em todos os pares de texto, nos dois modos;
+- HTML semântico com landmarks, títulos em ordem e um link "pular para o conteúdo";
+- foco visível em todos os controles e navegação completa pelo teclado, incluindo a galeria de serviços;
+- alvos de toque de no mínimo 44 px, como pede a Apple;
+- ilustrações decorativas com `aria-hidden` e textos alternativos onde a imagem tem significado;
+- nenhuma informação transmitida só por cor ou só por movimento.
+
+---
+
+## Bilíngue sem biblioteca
+
+O português fica direto no HTML, com `data-i18n` em cada texto traduzível. Assim, quem chega sem JavaScript, e também os buscadores, recebem a página completa. O inglês fica num objeto em `i18n.js`, e um seletor PT/EN troca os textos e o `lang` do documento na hora. O link do WhatsApp já abre com uma mensagem no idioma escolhido.
+
+---
 
 ## Estrutura
 
-- `index.html`: página inteira (estilos e animações inline). Os textos em português ficam no HTML.
-- `i18n.js`: troca PT/EN. As traduções em inglês ficam no objeto `EN`.
-- `img/`: ícones dos apps em que trabalhei (Itaú, iti, Itaú Empresas, Domino's, Porto).
-- `robots.txt`, `sitemap.xml`, `CNAME` e `.nojekyll` para o GitHub Pages com o domínio liamguedes.com.
-
-O idioma é detectado pelo navegador, a escolha fica salva, e o link aceita `?lang=en` ou `?lang=pt`. As animações respeitam a opção "reduzir movimento" do sistema.
-
-## Rodar localmente
-
-```sh
-python3 -m http.server 8000
-# abra http://localhost:8000
+```
+index.html              a página
+i18n.js                 traduções e troca de idioma
+css/site.css            layout das seções e ilustrações (só tokens)
+css/site-theme.css      ajustes da página para o tema e o modo claro/escuro
+design-system/          fundações, temas, componentes e efeitos
+img/                    ícones dos apps em que trabalhei (WebP)
+CNAME · robots.txt · sitemap.xml · .nojekyll
 ```
 
-## Publicar no GitHub Pages
+---
 
-1. Faça push na branch `main`.
-2. Em Settings > Pages, escolha "Deploy from a branch", com a branch `main` e a pasta `/ (root)`.
-3. Em Settings > Pages > Custom domain, confirme `liamguedes.com` e marque "Enforce HTTPS" quando liberar.
-4. No registrador do domínio, crie estes registros DNS:
-   - `A` para `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `CNAME` para `www`: `liamguedes.github.io`
+## Sobre os apps citados
+
+Os ícones de Itaú, iti, Itaú Empresas, Domino's e Porto aparecem porque trabalhei nesses apps como engenheiro. As marcas pertencem aos seus donos, e o site não contém nenhuma informação confidencial desses projetos.
+
+---
+
+**Willian Cunha · LiamGuedes**
+[liamguedes.com](https://liamguedes.com) · [LinkedIn](https://www.linkedin.com/in/liamguedes) · [GitHub](https://github.com/LiamGuedes) · liam.guedes.cunha@gmail.com

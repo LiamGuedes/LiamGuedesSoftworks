@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiamGuedes Design System</title>
+<meta name="claude:search" content="Design system reference for the LiamGuedes portfolio site: color tokens with swatches for the Grafite Oliva theme in dark and light mode, type scale, spacing, radius, shadows, motion, and live examples of the components such as buttons, links, language toggle, tags, carousel controls, header and footer. A style guide or component library page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="foundations.css">
+<link rel="stylesheet" href="themes/grafite.css">
+<link rel="stylesheet" href="themes/grafite-oliva.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="effects.css">
+<style>
+/* Documentation page layout only */
+.doc{padding-block:48px 96px}
+.doc>section{padding-block:56px;border-top:1px solid var(--color-border)}
+.doc>section:first-of-type{border-top:0}
+.doc h1{font-size:var(--text-display-sm);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);font-weight:700}
+.doc h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+.doc h3{font-size:var(--text-md);font-weight:600;margin:28px 0 12px}
+.doc .sub{margin-top:12px;max-width:44ch}
+.note{color:var(--color-text-muted);font-size:var(--text-sm);max-width:68ch}
+.themes{display:flex;gap:8px;margin-top:24px}
+.themes button{font:500 14px var(--font-sans);min-height:var(--touch-target);padding:0 18px;border-radius:var(--radius-pill);border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text);cursor:pointer}
+.themes button[aria-pressed=true]{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.sw li{border-radius:var(--radius-lg);overflow:hidden;background:var(--color-surface);box-shadow:0 0 0 1px var(--color-border)}
+.sw .c{height:84px}
+.sw .t{padding:10px 14px;font-size:13px}
+.sw .t b{display:block;font-weight:600}
+.sw .t code{color:var(--color-text-muted);font-size:12px}
+.types li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--color-border)}
+.types code,.row code{font-size:12px;color:var(--color-text-muted)}
+.scale{display:grid;gap:10px}
+.scale li{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center;gap:16px}
+.scale .bar{height:16px;border-radius:4px;background:var(--color-accent)}
+.boxes{display:flex;flex-wrap:wrap;gap:16px}
+.boxes li{width:140px;height:100px;background:var(--color-surface);display:grid;place-items:center;text-align:center;font-size:12px;color:var(--color-text-muted);box-shadow:0 0 0 1px var(--color-border)}
+.demo{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;padding:28px;border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:0 0 0 1px var(--color-border)}
+.demo.inv{background:var(--color-bg-inverse);color:var(--color-text-inverse)}
+.demo.inv .eyebrow{color:var(--color-accent-on-dark)}
+.row{display:flex;flex-direction:column;gap:6px}
+.mv{width:56px;height:56px;border-radius:var(--radius-md);background:var(--color-accent);transition:transform var(--duration-base) var(--ease-out)}
+.demo:hover .mv{transform:translateX(120px)}
+@media(max-width:640px){.types li,.scale li{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header><div class="wrap bar"><a class="logo" href="../index.html"><i aria-hidden="true"></i>LiamGuedes</a><nav aria-label="Seções"><ul><li><a href="#cores">Cores</a></li><li><a href="#tipografia">Tipografia</a></li><li><a href="#espaco">Espaço</a></li><li><a href="#componentes">Componentes</a></li></ul></nav></div></header>
+<main id="main" class="wrap doc">
+  <section>
+    <p class="eyebrow">Design system</p>
+    <h1>LiamGuedes</h1>
+    <p class="sub">Fundações e componentes que o site consome. Tema Grafite Oliva. Troque o modo para ver os mesmos componentes no claro e no escuro.</p>
+    <div class="themes" role="group" aria-label="Modo"><button type="button" data-t="dark" aria-pressed="true">Escuro</button><button type="button" data-t="light" aria-pressed="false">Claro</button></div>
+    <p class="note" style="margin-top:20px">Arquivos: <code>foundations.css</code> (tipografia, espaço, raios, sombras, movimento, layout e estilos base), <code>themes/grafite.css</code> e <code>themes/grafite-oliva.css</code> (cores, modo claro e escuro), <code>effects.css</code>, <code>effects.js</code> e <code>pixel-waves.js</code> (efeitos), <code>components.css</code> (componentes). Ordem de carregamento: fundações, tema, componentes, estilos da página.</p>
+  </section>
+
+  <section id="cores" aria-labelledby="h-c">
+    <h2 id="h-c">Cores</h2>
+    <p class="note">Tokens semânticos. Use sempre o token, nunca o hex direto. Os valores abaixo são lidos do tema ativo.</p>
+    <ul class="sw" id="sw"></ul>
+  </section>
+
+  <section id="tipografia" aria-labelledby="h-t">
+    <h2 id="h-t">Tipografia</h2>
+    <p class="note">Fonte do sistema (SF Pro em Apple), com Inter como alternativa. Títulos com tracking negativo, corpo em 17px.</p>
+    <ul class="types">
+      <li><code>--text-display-lg</code><span style="font-size:var(--text-display-lg);font-weight:700;letter-spacing:-.045em;line-height:1">Display</span></li>
+      <li><code>--text-display-sm · h2</code><span style="font-size:var(--text-display-sm);font-weight:700;letter-spacing:var(--tracking-tight);line-height:1.06">Título de seção</span></li>
+      <li><code>--text-xl</code><span style="font-size:var(--text-xl);font-weight:700;letter-spacing:-.03em">Título de card</span></li>
+      <li><code>.sub</code><span class="sub">Subtítulo de apoio, em tom suave.</span></li>
+      <li><code>--text-md · corpo</code><span>Texto de corpo com boa leitura, até 70 caracteres por linha.</span></li>
+      <li><code>--text-sm</code><span style="font-size:var(--text-sm)">Texto auxiliar e navegação</span></li>
+      <li><code>--text-xs</code><span style="font-size:var(--text-xs);color:var(--color-text-muted)">Rodapé e notas legais</span></li>
+    </ul>
+  </section>
+
+  <section id="espaco" aria-labelledby="h-e">
+    <h2 id="h-e">Espaço, raios, sombras e movimento</h2>
+    <h3>Espaçamento (base 4px)</h3>
+    <ul class="scale" id="sp"></ul>
+    <h3>Raios</h3>
+    <ul class="boxes"><li style="border-radius:var(--radius-xs)">--radius-xs<br>4px</li><li style="border-radius:var(--radius-sm)">--radius-sm<br>6px</li><li style="border-radius:var(--radius-md)">--radius-md<br>8px</li><li style="border-radius:var(--radius-lg)">--radius-lg<br>12px</li><li style="border-radius:var(--radius-xl)">--radius-xl<br>14px</li><li style="border-radius:var(--radius-control)">--radius-control<br>8px</li></ul>
+    <h3>Sombras</h3>
+    <ul class="boxes"><li style="border-radius:var(--radius-lg);box-shadow:var(--shadow-1)">--shadow-1</li><li style="border-radius:var(--radius-lg);box-shadow:var(--shadow-2)">--shadow-2</li><li style="border-radius:var(--radius-lg);box-shadow:var(--shadow-3)">--shadow-3</li><li style="border-radius:var(--radius-lg);box-shadow:var(--shadow-float)">--shadow-float</li></ul>
+    <h3>Movimento</h3>
+    <div class="demo"><span class="mv" aria-hidden="true"></span><p class="note"><code>--ease-out</code> com <code>--duration-base</code> (0.4s). Passe o mouse aqui. Toda animação é desligada com "reduzir movimento".</p></div>
+  </section>
+
+  <section id="componentes" aria-labelledby="h-comp">
+    <h2 id="h-comp">Componentes</h2>
+    <h3>Botão de vidro (.pill + .fx-btn) e link (.lnk)</h3>
+    <div class="demo"><a class="pill fx-btn" href="#componentes">Conversar no WhatsApp</a><a class="pill sm" href="#componentes">WhatsApp</a><a class="lnk" href="#componentes">Ver projetos</a></div>
+    <h3>Eyebrow, título e subtítulo</h3>
+    <div class="demo"><div><p class="eyebrow">Projeto em destaque</p><h2>Atelier Mareh</h2><p class="sub">Subtítulo que explica a seção em uma frase.</p></div></div>
+    <h3>Sobre fundo escuro</h3>
+    <div class="demo inv"><div><p class="eyebrow">Projeto em destaque</p><h2>Atelier Mareh</h2></div></div>
+    <h3>Seletor de idioma (.lang) e controles de carrossel (.nav2)</h3>
+    <div class="demo"><div class="lang" role="group" aria-label="Idioma"><button type="button" aria-pressed="true">PT</button><button type="button" aria-pressed="false">EN</button></div><div class="nav2"><button type="button" aria-label="Anterior">‹</button><button type="button" aria-label="Próximo">›</button></div></div>
+    <h3>Tag (.tag)</h3>
+    <div class="demo"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">WCAG</span></div>
+    <h3>Cabeçalho (header .bar)</h3>
+    <div class="demo" style="padding:0;overflow:hidden;display:block"><header style="position:relative"><div class="wrap bar"><a class="logo" href="#componentes"><i aria-hidden="true"></i>LiamGuedes</a><nav aria-label="Exemplo"><ul><li><a href="#componentes">Serviços</a></li><li><a href="#componentes">Projetos</a></li></ul></nav><div class="tools"><a class="pill sm" href="#componentes">WhatsApp</a></div></div></header></div>
+    <h3>Animação de entrada (.rv)</h3>
+    <p class="note">Adicione <code>class="rv"</code> a qualquer bloco: ele sobe e aparece ao entrar na tela. Use <code>style="--d:.1s"</code> para escalonar.</p>
+  </section>
+</main>
+<footer><div class="wrap"><p>LiamGuedes Design System</p><p>Fundações · Temas · Componentes</p></div></footer>
+<script>
+{
+const tokens=['--color-bg','--color-surface','--color-surface-alt','--color-surface-highlight','--color-text','--color-text-secondary','--color-text-muted','--color-border','--color-control','--color-accent','--color-accent-strong','--color-accent-soft','--color-on-accent','--color-accent-on-dark','--color-bg-inverse','--color-surface-inverse','--color-text-inverse','--color-text-inverse-muted'];
+function swatches(){
+  const cs=getComputedStyle(document.documentElement);
+  document.getElementById('sw').innerHTML=tokens.map(t=>{const v=cs.getPropertyValue(t).trim();return `<li><div class="c" style="background:var(${t})"></div><div class="t"><b>${t.replace('--color-','')}</b><code>${v}</code></div></li>`}).join('');
+}
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.t==='light')document.documentElement.dataset.mode='light';else delete document.documentElement.dataset.mode;
+  document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  swatches();
+}));
+const sp=[1,2,3,4,5,6,7,8];
+document.getElementById('sp').innerHTML=sp.map(n=>`<li><code>--space-${n}</code><span class="bar" style="width:var(--space-${n})"></span></li>`).join('');
+addEventListener('load',swatches);swatches();
+}
+</script>
+</body>
+</html>

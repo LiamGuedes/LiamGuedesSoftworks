@@ -1,0 +1,66 @@
+/* Grafite + Oliva: the grey palette with one olive accent for highlights.
+   Load after themes/grafite.css. The hero waves stay grey; olive colours buttons, links, borders and glows.
+   Light mode: <html data-mode="light">. All text pairs reach WCAG AA. */
+:root{
+  --olive:#a4ad5e; --olive-rgb:164 173 94; --olive-light:#e3e7c4; --olive-dark:#697046; --olive-ink:#3f4327;
+
+  --color-accent:var(--olive);
+  --color-accent-strong:var(--olive);
+  --color-accent-soft:rgb(var(--olive-rgb)/.14);
+  --color-on-accent:var(--graphite);
+  --color-accent-on-dark:var(--olive);
+  --glow-a:var(--olive);
+  --glow-rgb:var(--olive-rgb);
+  --glow-soft:rgb(var(--olive-rgb)/.25);
+
+  /* Glass button */
+  --btn-bg:rgb(var(--olive-rgb)/.2);
+  --btn-bg-hover:rgb(var(--olive-rgb)/.3);
+  --btn-border:rgb(var(--olive-rgb)/.55);
+  --btn-text:var(--olive-light);
+  --btn-highlight:rgb(255 255 255/.14);
+}
+
+/* ---------- Light mode ---------- */
+:root[data-mode="light"]{
+  color-scheme:light;
+  --bg-rgb:255 255 255;
+  --color-bg:#ffffff;
+  --color-surface:#f1f2f4;
+  --color-surface-alt:var(--mist);
+  --color-surface-highlight:var(--mist);
+  --color-header:rgb(255 255 255/.72);
+  --color-text:var(--graphite);
+  --color-text-secondary:#3a3e46;
+  --color-text-muted:#555961;
+  --color-text-faint:var(--silver);
+  --color-border:rgb(31 34 40/.12);
+  --color-control:var(--mist);
+  --color-control-hover:#d9dbde;
+    --color-bg-inverse:var(--graphite);
+  --color-surface-inverse:#2c3038;
+  --color-text-inverse:#ffffff;
+  --color-text-inverse-muted:var(--silver);
+  --glow-b:var(--slate);
+  --glow-text-from:var(--graphite);
+  --glass:rgb(255 255 255/.66);
+  --glass-border:rgb(31 34 40/.1);
+  --wave-blend:source-over;
+  --wave-colors:#e7e8ea,#bfc2c7,#9599a0,#6b6f77,#1f2228;
+  --wave-light:radial-gradient(45% 50% at 18% 78%,rgb(191 194 199/.45),transparent 70%),radial-gradient(40% 45% at 86% 18%,rgb(231 232 234/.8),transparent 70%);
+}
+:root[data-mode="light"]{
+  --color-accent:var(--olive);
+  --color-accent-strong:var(--olive-dark);
+  --color-accent-soft:rgb(var(--olive-rgb)/.16);
+  --color-on-accent:var(--graphite);
+  --color-accent-on-dark:var(--olive);
+  --glow-a:var(--olive);
+  --glow-rgb:var(--olive-rgb);
+  --glow-soft:rgb(var(--olive-rgb)/.25);
+  --btn-bg:rgb(var(--olive-rgb)/.2);
+  --btn-bg-hover:rgb(var(--olive-rgb)/.3);
+  --btn-border:rgb(105 112 70/.45);
+  --btn-text:var(--olive-ink);
+  --btn-highlight:rgb(255 255 255/.7);
+}

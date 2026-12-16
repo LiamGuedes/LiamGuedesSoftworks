@@ -1,0 +1,39 @@
+/* Theme: Grafite (dark). Cool greys from white to graphite; light is silver and white. */
+:root{
+  --white:#ffffff; --mist:#e7e8ea; --silver:#bfc2c7; --slate:#6b6f77; --graphite:#1f2228;
+
+  color-scheme:dark;
+  --bg-rgb:23 25 30;
+  --color-bg:#17191e;
+  --color-surface:#252930;
+  --color-surface-alt:var(--graphite);
+  --color-surface-highlight:var(--graphite);
+  --color-header:rgb(23 25 30/.62);
+  --color-text:var(--white);
+  --color-text-secondary:var(--mist);
+  --color-text-muted:var(--silver);
+  --color-text-faint:#3a3e46;
+  --color-border:rgb(231 232 234/.12);
+  --color-control:#2c3038;
+  --color-control-hover:#383d46;
+  --color-accent:var(--white);
+  --color-accent-strong:var(--mist);
+  --color-accent-soft:rgb(231 232 234/.1);
+  --color-on-accent:var(--graphite);
+  --color-accent-on-dark:var(--mist);
+  --color-bg-inverse:#111317;
+  --color-surface-inverse:var(--graphite);
+  --color-text-inverse:var(--white);
+  --color-text-inverse-muted:var(--silver);
+
+  /* Glow tokens (used by effects.css and pixel-waves.js) */
+  --glow-a:var(--white);
+  --glow-b:var(--silver);
+  --glow-rgb:231 232 234;
+  --glow-b-rgb:191 194 199;
+  --glow-soft:rgb(231 232 234/.18);
+  --glass:rgb(255 255 255/.04);
+  --glass-border:rgb(231 232 234/.12);
+  --wave-colors:#6b6f77,#bfc2c7,#e7e8ea,#ffffff;
+  --wave-light:radial-gradient(45% 50% at 18% 78%,rgb(107 111 119/.45),transparent 70%),radial-gradient(40% 45% at 86% 18%,rgb(191 194 199/.22),transparent 70%),radial-gradient(22% 22% at 30% 22%,rgb(255 255 255/.12),transparent 70%),radial-gradient(22% 22% at 88% 58%,rgb(107 111 119/.35),transparent 70%);
+}

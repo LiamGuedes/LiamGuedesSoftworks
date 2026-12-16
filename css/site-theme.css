@@ -1,0 +1,28 @@
+/* Page tweaks for the Grafite Oliva theme (dark and light) and the effects layer.
+   Device mockups keep their own light UI, so their text is pinned to dark. */
+.scr,.ai,.ai .b span{color:#2c2929}
+.scr .go,.ai .u span{background:#1f2228;color:#fff}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding-bottom:clamp(90px,14vw,180px)}
+.gal li,.ways li,.ngrid li,.tl li,.os,.more li{background:linear-gradient(180deg,rgb(255 255 255/.045),rgb(255 255 255/.015));box-shadow:0 0 0 1px var(--glass-border)}
+.gal li:hover{transform:perspective(1000px) rotateX(var(--fx-rx,0deg)) rotateY(var(--fx-ry,0deg))}
+.gal{perspective:1200px}
+.icons .ic{box-shadow:0 18px 50px -18px rgb(var(--glow-rgb)/.35),0 0 0 1px rgb(255 255 255/.08)}
+.shot{box-shadow:0 0 0 1px rgb(255 255 255/.08),0 40px 120px -30px rgb(var(--glow-rgb)/.35)}
+.ngrid li{border-radius:var(--radius-lg);padding:26px 24px}
+.stmt .w.acc.lit{color:var(--glow-a);text-shadow:0 0 30px rgb(var(--glow-rgb)/.45)}
+.steps::after{background:linear-gradient(90deg,var(--color-accent),var(--glow-a));box-shadow:0 0 12px var(--glow-a)}
+.steps li.on .n{box-shadow:0 0 0 4px rgb(var(--glow-rgb)/.15),0 0 24px var(--glow-a)}
+.feat{background:transparent}
+.ngrid li:nth-child(3) b{font-size:clamp(28px,3vw,44px)!important;padding-top:.35em!important}
+.hero{padding-bottom:clamp(150px,17vw,240px)}
+/* Aurora hero: the waves fill the first screen */
+.hero{min-height:min(100svh,980px);display:grid;align-content:center;padding-block:clamp(90px,12vw,140px)}
+.steps li.on .n{color:var(--color-on-accent)}
+.logo i{box-shadow:inset 0 0 0 1px rgb(0 0 0/.1)}
+/* Light/dark toggle */
+.mode-toggle{position:fixed;right:16px;bottom:16px;z-index:60;min-height:40px;padding:0 16px;border-radius:var(--radius-control);border:0;color:var(--color-text);font:600 13px var(--font-sans);cursor:pointer}
+.mode-toggle:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
+
+/* Light mode page tweaks */
+:root[data-mode="light"] .gal li,:root[data-mode="light"] .ways li,:root[data-mode="light"] .ngrid li,:root[data-mode="light"] .tl li,:root[data-mode="light"] .os,:root[data-mode="light"] .more li{background:var(--color-surface)}
+:root[data-mode="light"] .feat{background:var(--color-bg-inverse)}

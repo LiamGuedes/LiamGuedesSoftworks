@@ -4,251 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LiamGuedes · Apps, sites e IA sob medida</title>
-<meta name="claude:search" content="Apple-style portfolio and services site for a freelance iOS engineer. Light, calm page with soft lavender accents, a pinned scroll story where an iPhone and a browser come together, words that light up as you scroll, a row of app icons he has worked on, a swipeable services gallery and a contact section. Bilingual Portuguese and English. Also a developer portfolio or freelancer landing page.">
+<meta name="claude:search" content="Apple-style portfolio and services site for a freelance iOS engineer. Dark graphite page with olive accents, glass buttons and an animated hero of flowing circle waves, with a light mode, a pinned scroll story where an iPhone and a browser come together, words that light up as you scroll, a row of app icons he has worked on, a swipeable services gallery and a contact section. Bilingual Portuguese and English. Also a developer portfolio or freelancer landing page.">
 <meta name="description" content="Willian Cunha (LiamGuedes), engenheiro iOS sênior com 8 anos de experiência. Apps iOS e multiplataforma, sites, automação com IA e consultoria em acessibilidade, como freelancer.">
-<meta name="theme-color" content="#fbfbfd">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236b4fd8'/%3E%3Cpath d='M9 8v16h7' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#17191e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23a4ad5e'/%3E%3Cpath d='M9 8v16h7' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#fbfbfd;--alt:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#6e6e73;--line:#e3e3e8;
-  --p:#6b4fd8;--p2:#5a3fc6;--pl:#efebfd;--pd:#c9bcff;
-  --night:#111016;--night2:#1c1a23;--nink:#f5f5f7;--nmute:#a1a1a6;
-  --f:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
-  --max:1080px;--gut:clamp(20px,5vw,48px);color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--f);letter-spacing:-.011em;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:var(--p2);text-decoration:none}a:hover{text-decoration:underline}
-:focus-visible{outline:3px solid var(--p);outline-offset:3px;border-radius:6px}
-h1,h2,h3,p{margin:0}ul,ol{margin:0;padding:0;list-style:none}
-.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;z-index:99}.skip:focus{top:12px}
-h2{font-size:clamp(36px,5.4vw,64px);line-height:1.06;letter-spacing:-.035em;font-weight:700}
-.sub{font-size:clamp(19px,2vw,24px);line-height:1.35;color:var(--mute);font-weight:500;letter-spacing:-.02em}
-
-/* nav */
-header{position:sticky;top:0;z-index:50;background:rgb(251 251 253/.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgb(0 0 0/.06)}
-.bar{display:flex;align-items:center;gap:8px;min-height:52px}
-.logo{font-weight:600;font-size:17px;color:var(--ink);letter-spacing:-.02em;display:flex;align-items:center;gap:8px;min-height:44px}
-.logo:hover{text-decoration:none}
-.logo i{width:22px;height:22px;border-radius:7px;background:linear-gradient(140deg,#8a71ea,#5a3fc6)}
-nav{margin-inline:auto}
-nav ul{display:flex;gap:4px}
-nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:#424245;font-size:14px}
-nav a:hover{color:var(--ink);text-decoration:none}
-.tools{display:flex;align-items:center;gap:8px}
-.lang{display:flex;background:#ececf0;border-radius:999px;padding:2px}
-.lang button{font:500 13px var(--f);color:#424245;background:none;border:0;border-radius:999px;min-width:44px;min-height:40px;cursor:pointer}
-.lang button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--p);color:#fff;font-size:17px;font-weight:500;transition:background .2s,transform .2s}
-.pill:hover{background:var(--p2);text-decoration:none;color:#fff}
-.pill:active{transform:scale(.97)}
-.pill.sm{min-height:36px;padding:0 14px;font-size:14px}
-.lnk{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:17px;color:var(--p2)}
-.lnk::after{content:"›";font-size:1.2em;line-height:1;transition:transform .2s}
-.lnk:hover::after{transform:translateX(3px)}
-@media(max-width:860px){nav{display:none}.tools{margin-left:auto}}
-
-/* hero */
-.hero{text-align:center;padding-top:clamp(56px,9vw,110px)}
-.eyebrow{font-size:clamp(17px,1.6vw,21px);font-weight:600;color:var(--p2);margin-bottom:10px}
-.hero h1{font-size:clamp(46px,8vw,96px);line-height:1.02;letter-spacing:-.045em;font-weight:700;max-width:11ch;margin-inline:auto}
-.hero .sub{max-width:30ch;margin:20px auto 0}
-.ctas{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:center;align-items:center;margin-top:28px}
-.h-in>*{opacity:0;transform:translateY(16px);transition:opacity 1.1s cubic-bezier(.25,.8,.25,1),transform 1.1s cubic-bezier(.25,.8,.25,1)}
-.ready .h-in>*{opacity:1;transform:none}
-.h-in>*:nth-child(2){transition-delay:.1s}.h-in>*:nth-child(3){transition-delay:.2s}.h-in>*:nth-child(4){transition-delay:.3s}
-
-/* pinned story */
-.story{position:relative;height:300vh;margin-top:clamp(24px,4vw,48px)}
-.pin{position:sticky;top:52px;height:calc(100vh - 52px);display:grid;place-items:center;overflow:hidden}
-.scene{position:relative;width:min(1000px,100%);height:min(560px,76%);margin-bottom:12vh}
-.dev{position:absolute;left:50%;top:50%;transform-origin:center}
-.phone{width:clamp(180px,19vw,240px);aspect-ratio:9/19.3;border-radius:clamp(36px,4.4vw,52px);background:#1d1d1f;padding:clamp(8px,1vw,12px);box-shadow:0 2px 0 1px #3a3a3c inset,0 40px 80px -30px rgb(60 40 120/.45),0 0 0 1px #c7c7cc;
-  translate:calc(-50% + var(--px,0px)) -50%;scale:var(--ps,1.05);z-index:3}
-.isl{position:absolute;left:50%;top:clamp(16px,1.9vw,22px);translate:-50% 0;width:30%;height:clamp(18px,2vw,24px);border-radius:20px;background:#000;z-index:2}
-.scr{height:100%;border-radius:clamp(28px,3.4vw,40px);background:linear-gradient(180deg,#f6f4ff,#fff 40%);color:var(--ink);padding:clamp(44px,5vw,58px) clamp(12px,1.4vw,18px) clamp(12px,1.4vw,18px);display:flex;flex-direction:column;gap:clamp(7px,.9vw,10px);font-size:clamp(11px,1.05vw,13px);overflow:hidden}
-.scr .h{font-size:clamp(20px,2.2vw,27px);font-weight:700;letter-spacing:-.03em}
-.scr .s{color:var(--mute)}
-.row{background:#fff;border-radius:14px;padding:clamp(8px,1vw,12px);display:flex;align-items:center;gap:10px;box-shadow:0 1px 2px rgb(0 0 0/.06),0 0 0 1px rgb(0 0 0/.04)}
-.row i{width:clamp(24px,2.6vw,32px);aspect-ratio:1;border-radius:9px;flex:none}
-.row b{display:block;font-weight:600;white-space:nowrap}.row small{color:var(--mute);white-space:nowrap}
-.row .a{margin-left:auto;font-weight:600;white-space:nowrap}
-
-.scr .go{margin-top:auto;background:var(--p);color:#fff;text-align:center;border-radius:14px;padding:clamp(10px,1.2vw,14px);font-weight:600}
-.web{width:min(640px,64vw);}
-.dev.web{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -25px rgb(60 40 120/.35),0 0 0 1px rgb(0 0 0/.08);translate:calc(-50% + var(--wx,0px)) -50%;opacity:var(--wo,0);scale:var(--ws,.92);z-index:2}
-.web .t{display:flex;gap:6px;align-items:center;padding:10px 12px;background:#f2f2f5;border-bottom:1px solid var(--line)}
-.web .t i{width:10px;height:10px;border-radius:50%;background:#d1d1d6}
-.web .t span{margin-left:auto;margin-right:auto;font-size:12px;color:var(--mute);background:#fff;border-radius:6px;padding:3px 40px}
-.site{padding:clamp(16px,2.4vw,28px);background:#efe9e2;color:#2b2420}
-.site .nv{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:16px}.site .nv b{letter-spacing:.08em}
-.site .big{font-size:clamp(18px,2.6vw,32px);font-weight:300;line-height:1.08;margin-bottom:14px;max-width:16ch;color:#2b2420}
-.site .ims{display:grid;grid-template-columns:2fr 1fr;gap:8px;height:clamp(100px,15vw,190px)}
-.site .ims i{border-radius:6px;background:linear-gradient(160deg,#8a5a44 0 40%,#b98d6c 40% 62%,#5d5a57 62%)}
-.site .ims span{display:grid;gap:8px}.site .ims span i:first-child{background:#c9b8a6}.site .ims span i:last-child{background:#6f7d6b}
-.ai{width:clamp(220px,26vw,300px);border-radius:20px;background:rgb(255 255 255/.86);backdrop-filter:blur(14px);box-shadow:0 20px 50px -20px rgb(60 40 120/.35),0 0 0 1px rgb(0 0 0/.06);padding:16px;translate:calc(-50% + var(--ax,0px)) calc(-50% + var(--ay,0px));opacity:var(--ao,0);z-index:4;font-size:14px;text-align:left}
-.ai p{display:flex;gap:8px;align-items:flex-start}.ai p+p{margin-top:10px}
-.ai .u{justify-content:flex-end}.ai .u span{background:var(--p);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 12px;max-width:85%}
-.ai .b span{background:#f0eff5;border-radius:14px 14px 14px 4px;padding:8px 12px}
-.caps{position:absolute;left:0;right:0;bottom:clamp(8px,3vh,32px);display:grid;place-items:center;text-align:center;pointer-events:none}
-.caps li{grid-area:1/1;max-width:30ch;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
-.caps li.on{opacity:1;transform:none}
-.caps b{display:block;font-size:clamp(22px,2.6vw,32px);letter-spacing:-.03em}
-.caps span{color:var(--mute)}
-@media(max-width:700px){.story{height:260vh}.web{width:88vw}.phone{width:46vw}.ai{width:66vw}}
-
-/* statement */
-.stmt{padding-block:clamp(80px,12vw,160px)}
-.stmt p{font-size:clamp(30px,4.6vw,56px);line-height:1.14;font-weight:700;letter-spacing:-.035em;max-width:22ch}
-.stmt .w{color:#d2d2d7;transition:color .35s}
-.stmt .w.lit{color:var(--ink)}
-.stmt .w.acc.lit{color:var(--p)}
-
-/* apps */
-.apps{background:var(--alt);padding-block:clamp(80px,11vw,140px);text-align:center}
-.apps .sub{max-width:32ch;margin:16px auto 0}
-.icons{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(20px,4vw,52px);margin-top:clamp(44px,6vw,72px)}
-.icons li{display:flex;flex-direction:column;align-items:center;gap:14px;width:clamp(96px,13vw,140px)}
-.icons .ic{width:100%;aspect-ratio:1;border-radius:22.5%;overflow:hidden;box-shadow:0 18px 40px -18px rgb(30 20 60/.45),0 0 0 1px rgb(0 0 0/.06);background:#fff;display:grid;place-items:center;transform:translateY(calc((1 - var(--k,1)) * 40px)) scale(calc(.85 + .15 * var(--k,1)));opacity:var(--k,1);transition:transform .25s}
-.icons .ic img{width:100%;height:100%;display:block}
-.icons li:hover .ic{transform:translateY(-6px) scale(1.04)}
-.icons .txt{background:linear-gradient(140deg,#f6f3ff,#e6deff);color:#3f2a9c;font-weight:800;font-size:clamp(30px,4vw,44px);letter-spacing:-.05em}
-.icons b{font-size:15px;font-weight:600}
-.icons small{display:block;color:var(--mute);font-size:13px;margin-top:-10px}
-.note{margin-top:40px;color:var(--mute);font-size:13px}
-
-/* services gallery */
-.svc{padding-block:clamp(80px,11vw,140px)}
-.svc .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-.svc .top .sub{max-width:34ch;margin-top:14px}
-.nav2{display:flex;gap:10px}
-.nav2 button{width:44px;height:44px;border-radius:50%;border:0;background:#e8e8ed;color:var(--ink);font-size:20px;cursor:pointer;transition:background .2s}
-.nav2 button:hover{background:#dcdce2}
-.nav2 button:disabled{opacity:.4;cursor:default}
-.gal{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px var(--gut) 24px;scroll-padding-inline:var(--gut);scrollbar-width:none;margin-inline:calc(50% - 50vw);padding-inline:max(var(--gut),calc(50vw - var(--max)/2 + var(--gut)))}
-.gal::-webkit-scrollbar{display:none}
-.gal li{flex:0 0 min(400px,82vw);scroll-snap-align:start;border-radius:28px;background:var(--card);box-shadow:0 2px 12px rgb(0 0 0/.06);padding:clamp(26px,3vw,36px);display:flex;flex-direction:column;gap:14px;min-height:460px;transition:transform .4s cubic-bezier(.25,.8,.25,1),box-shadow .4s}
-.gal li:hover{transform:scale(1.015);box-shadow:0 10px 30px rgb(0 0 0/.1)}
-.gal .ico{width:56px;height:56px;border-radius:16px;background:var(--pl);color:var(--p2);display:grid;place-items:center}
-.gal .ico svg{width:30px;height:30px}
-.gal h3{font-size:28px;line-height:1.1;letter-spacing:-.03em;font-weight:700}
-.gal p{color:var(--mute)}
-.gal .tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
-.gal .tags span{font-size:13px;font-weight:500;background:var(--alt);border-radius:999px;padding:5px 11px;color:#424245}
-
-/* featured (night) */
-.feat{background:var(--night);color:var(--nink);padding-block:clamp(80px,11vw,140px);overflow:hidden}
-.feat .eyebrow{color:var(--pd)}
-.feat h2{max-width:14ch}
-.feat .sub{color:var(--nmute);max-width:34ch;margin-top:16px}
-.feat .lnk{color:var(--pd)}
-.shot{width:100%;background:#fff;margin-top:clamp(44px,6vw,72px);border-radius:calc(14px + 26px * (1 - var(--z,1)));overflow:hidden;transform:scale(calc(.82 + .18 * var(--z,1)));transform-origin:50% 0;box-shadow:0 40px 100px -30px rgb(107 79 216/.5)}
-.shot .t{background:#2a2830;border-bottom:1px solid #3a3840}
-.shot .t i{background:#56545e}.shot .t span{background:#1d1c22;color:#a1a1a6}
-.shot .site .ims{height:clamp(160px,26vw,340px)}
-.shot .site .big{font-size:clamp(24px,4vw,52px)}
-.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
-.pts li{border-top:1px solid #34323b;padding-top:16px;color:var(--nmute)}
-.pts b{display:block;color:var(--nink);font-size:17px;margin-bottom:4px}
-@media(max-width:760px){.pts{grid-template-columns:minmax(0,1fr)}}
-
-/* numbers */
-.nums{padding-block:clamp(80px,11vw,140px)}
-.ngrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px;margin-top:48px}
-.ngrid b{display:block;font-size:clamp(40px,5vw,66px);padding-right:.06em;font-weight:700;letter-spacing:-.05em;line-height:1;background:linear-gradient(180deg,#1d1d1f 30%,#6b4fd8);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
-.ngrid span{display:block;color:var(--mute);margin-top:10px;max-width:22ch}
-@media(max-width:860px){.ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* experience */
-.exp{background:var(--alt);padding-block:clamp(80px,11vw,140px)}
-.tl{margin-top:40px;display:grid;gap:12px}
-.tl li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 28px;background:var(--card);border-radius:22px;padding:24px 28px}
-.tl time{color:var(--mute);font-weight:500}
-.tl h3{font-size:21px;letter-spacing:-.02em;font-weight:600}
-.tl .org{color:var(--p2);font-weight:500;margin:2px 0 6px}
-.tl p.d{color:var(--mute)}
-@media(max-width:680px){.tl li{grid-template-columns:minmax(0,1fr)}}
-.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.more li{background:var(--card);border-radius:22px;padding:22px 24px}
-.more b{display:block;font-weight:600}.more span{color:var(--mute);font-size:15px}
-@media(max-width:760px){.more{grid-template-columns:minmax(0,1fr)}}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.chips li{background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;color:#424245}
-.os{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:12px;background:var(--card);border-radius:22px;padding:24px 28px}
-.os p{color:var(--mute);max-width:60ch}
-.os h3{font-size:21px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
-
-/* process */
-.proc{padding-block:clamp(80px,11vw,140px)}
-.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:56px}
-.steps::before,.steps::after{content:"";position:absolute;left:20px;right:20px;top:19px;height:2px;background:var(--line)}
-.steps::after{background:var(--p);right:auto;width:calc((100% - 40px) * var(--sp,0))}
-.steps li{position:relative;z-index:1}
-.steps .n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--bg);border:2px solid var(--line);font-weight:600;margin-bottom:18px;transition:all .3s}
-.steps li.on .n{background:var(--p);border-color:var(--p);color:#fff}
-.steps h3{font-size:21px;letter-spacing:-.02em;margin-bottom:6px}
-.steps p{color:var(--mute)}
-@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before,.steps::after{display:none}}
-@media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
-
-/* contact */
-.ct{text-align:center;padding-block:clamp(90px,12vw,160px);background:radial-gradient(60% 70% at 50% 100%,#ece6ff,var(--bg) 70%)}
-.ct h2{font-size:clamp(48px,9vw,112px);letter-spacing:-.05em}
-.ct .sub{max-width:30ch;margin:18px auto 0}
-.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:48px;text-align:left}
-.ways li{background:rgb(255 255 255/.8);backdrop-filter:blur(10px);border-radius:20px;padding:18px 20px;box-shadow:0 0 0 1px rgb(0 0 0/.05);display:flex;flex-direction:column;gap:2px}
-.ways .lb{font-size:13px;color:var(--mute)}
-.ways a{font-weight:600;overflow-wrap:anywhere;min-height:28px}
-.ways button{align-self:flex-start;margin-top:8px;font:500 13px var(--f);color:var(--p2);background:var(--pl);border:0;border-radius:999px;min-height:36px;padding:0 14px;cursor:pointer}
-.ways button:hover{background:#e3dcfc}
-@media(max-width:860px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:460px){.ways{grid-template-columns:minmax(0,1fr)}}
-footer{background:var(--alt);color:var(--mute);font-size:12px;padding-block:20px 28px;border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-
-
-/* reveal */
-.js .rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.25,.8,.25,1),transform 1s cubic-bezier(.25,.8,.25,1);transition-delay:var(--d,0s)}
-.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition:none!important;animation:none!important}
-  .js .rv,.h-in>*{opacity:1;transform:none}
-  .story{height:auto}.pin{position:relative;top:0;height:auto;padding-block:24px}
-  .scene{height:auto;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:center}
-  .dev{position:relative;left:auto;top:auto;translate:none!important;scale:none!important;opacity:1!important}
-
-  .caps{position:static;display:flex;flex-wrap:wrap;gap:20px;margin-top:20px}.caps li{opacity:1;transform:none;grid-area:auto}
-  .stmt .w{color:var(--ink)}.stmt .w.acc{color:var(--p)}
-  .icons .ic{opacity:1;transform:none}
-  .shot{transform:none;border-radius:14px}
-}
-</style>
+<link rel="stylesheet" href="design-system/foundations.css">
+<link rel="stylesheet" href="design-system/themes/grafite.css" id="theme">
+<link rel="stylesheet" href="design-system/themes/grafite-oliva.css">
+<link rel="stylesheet" href="design-system/components.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="design-system/effects.css">
+<link rel="stylesheet" href="css/site-theme.css">
 </head>
-<body>
+<body class="fx-ambient">
 <script>document.body.classList.add('js')</script>
 <a class="skip" href="#main" data-i18n="skip">Pular para o conteúdo</a>
-<header><div class="wrap bar">
+<header class="fx-glass"><div class="wrap bar">
   <a class="logo" href="#top"><i aria-hidden="true"></i>LiamGuedes</a>
   <nav aria-label="Principal" data-i18n-attr="aria-label:navLabel"><ul>
     <li><a href="#servicos" data-i18n="nav1">Serviços</a></li><li><a href="#projetos" data-i18n="nav2">Projetos</a></li><li><a href="#experiencia" data-i18n="nav3">Experiência</a></li><li><a href="#processo" data-i18n="nav4">Como trabalho</a></li><li><a href="#contato" data-i18n="nav5">Contato</a></li>
   </ul></nav>
   <div class="tools">
     <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR"><span aria-hidden="true">PT</span><span class="sr">Português</span></button><button type="button" data-lang="en" aria-pressed="false" lang="en"><span aria-hidden="true">EN</span><span class="sr">English</span></button></div>
-    <a class="pill sm wa" href="https://wa.me/5511960621061" rel="noopener">WhatsApp</a>
+    <a class="pill sm wa fx-btn" href="https://wa.me/5511960621061" rel="noopener">WhatsApp</a>
   </div>
 </div></header>
 
 <main id="main">
 <div class="hero" id="top">
+  <div class="fx-waves-light" aria-hidden="true"></div><canvas class="fx-waves" aria-hidden="true"></canvas><div class="fx-waves-veil" aria-hidden="true"></div>
   <div class="wrap h-in">
     <p class="eyebrow" data-i18n="avail">Disponível para projetos freelance</p>
-    <h1 data-i18n="aH1">Apps que as pessoas gostam de usar.</h1>
+    <h1 class="fx-glow-text" data-i18n="aH1">Apps que as pessoas gostam de usar.</h1>
     <p class="sub" data-i18n="aSub">iOS, web e produtos com IA, feitos por um engenheiro sênior que responde suas mensagens pessoalmente.</p>
-    <div class="ctas"><a class="pill wa" href="https://wa.me/5511960621061" rel="noopener" data-i18n="cta1">Conversar no WhatsApp</a><a class="lnk" href="#projetos" data-i18n="cta2">Ver projetos</a></div>
+    <div class="ctas"><a class="pill wa fx-btn" href="https://wa.me/5511960621061" rel="noopener" data-i18n="cta1">Conversar no WhatsApp</a><a class="lnk" href="#projetos" data-i18n="cta2">Ver projetos</a></div>
   </div>
 </div>
 
@@ -259,9 +50,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         <div class="site"><div class="nv"><b>ATELIER MAREH</b><span>Portfólio · Processo · Contato</span></div><p class="big">Arquitetura de interiores com alma</p><div class="ims"><i></i><span><i></i><i></i></span></div></div></div>
       <div class="dev phone"><span class="isl"></span><div class="scr">
         <p class="h">Olá, Ana</p><p class="s">Seus pedidos da semana</p>
-        <div class="row"><i style="background:#e6deff"></i><div><b>Ateliê</b><small>Entregue hoje</small></div><span class="a">R$ 240</span></div>
-        <div class="row"><i style="background:#d4f3e6"></i><div><b>Consultoria</b><small>Sexta, 10h</small></div><span class="a">R$ 480</span></div>
-        <div class="row"><i style="background:#ffe4d6"></i><div><b>Assinatura</b><small>Renova em 3 dias</small></div><span class="a">R$ 59</span></div>
+        <div class="row"><i style="background:#e9e1d3"></i><div><b>Ateliê</b><small>Entregue hoje</small></div><span class="a">R$ 240</span></div>
+        <div class="row"><i style="background:#dcd6cc"></i><div><b>Consultoria</b><small>Sexta, 10h</small></div><span class="a">R$ 480</span></div>
+        <div class="row"><i style="background:#efe6d6"></i><div><b>Assinatura</b><small>Renova em 3 dias</small></div><span class="a">R$ 59</span></div>
         <div class="go">Confirmar pagamento</div>
       </div></div>
       <div class="dev ai"><p class="u"><span>Resuma os pedidos da semana</span></p><p class="b"><span>3 pedidos, R$ 779 no total. A consultoria de sexta ainda precisa de confirmação.</span></p></div>
@@ -297,10 +88,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <div class="nav2"><button type="button" id="gp" aria-label="Anterior" data-i18n-attr="aria-label:aPrev">‹</button><button type="button" id="gn" aria-label="Próximo" data-i18n-attr="aria-label:aNext">›</button></div>
   </div>
   <ul class="gal" id="gal" tabindex="0" aria-label="Serviços" data-i18n-attr="aria-label:nav1">
-    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3"/></svg></span><h3 data-i18n="s1t">Apps mobile</h3><p data-i18n="s1p">Apps nativos para iPhone e iPad em Swift e SwiftUI, ou multiplataforma com Flutter e React Native quando faz mais sentido para o orçamento. Publicação na App Store e Google Play inclusa.</p><div class="tags"><span>Swift</span><span>SwiftUI</span><span>Flutter</span><span>React Native</span></div></li>
-    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20"/></svg></span><h3 data-i18n="s2t">Sites e web apps</h3><p data-i18n="s2p">Sites institucionais, portfólios e sistemas web rápidos, responsivos e fáceis de atualizar, com SEO básico e design pensado junto com você.</p><div class="tags"><span>React</span><span>Next.js</span><span>Figma</span></div></li>
-    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="3"/></svg></span><h3 data-i18n="s3t">Automação e produtos com IA</h3><p data-i18n="s3p">Automatizo tarefas repetitivas, integro modelos de IA ao seu fluxo e construo produtos com IA no centro, usando Claude e Claude Code para entregar mais rápido sem abrir mão da revisão humana.</p><div class="tags"><span>Claude</span><span>Claude Code</span><span>Python</span></div></li>
-    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5 8.5 21M12 14.5l3.5 6.5"/></svg></span><h3 data-i18n="s4t">Consultoria e acessibilidade</h3><p data-i18n="s4p">Revisão de arquitetura, code review, testes automatizados e auditorias de acessibilidade com base na WCAG, para apps e sites que todo mundo consegue usar.</p><div class="tags"><span>WCAG</span><span>VoiceOver</span><span>XCTest</span></div></li>
+    <li class="fx-neon fx-tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3"/></svg></span><h3 data-i18n="s1t">Apps mobile</h3><p data-i18n="s1p">Apps nativos para iPhone e iPad em Swift e SwiftUI, ou multiplataforma com Flutter e React Native quando faz mais sentido para o orçamento. Publicação na App Store e Google Play inclusa.</p><div class="tags"><span>Swift</span><span>SwiftUI</span><span>Flutter</span><span>React Native</span></div></li>
+    <li class="fx-neon fx-tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20"/></svg></span><h3 data-i18n="s2t">Sites e web apps</h3><p data-i18n="s2p">Sites institucionais, portfólios e sistemas web rápidos, responsivos e fáceis de atualizar, com SEO básico e design pensado junto com você.</p><div class="tags"><span>React</span><span>Next.js</span><span>Figma</span></div></li>
+    <li class="fx-neon fx-tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="3"/></svg></span><h3 data-i18n="s3t">Automação e produtos com IA</h3><p data-i18n="s3p">Automatizo tarefas repetitivas, integro modelos de IA ao seu fluxo e construo produtos com IA no centro, usando Claude e Claude Code para entregar mais rápido sem abrir mão da revisão humana.</p><div class="tags"><span>Claude</span><span>Claude Code</span><span>Python</span></div></li>
+    <li class="fx-neon fx-tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5 8.5 21M12 14.5l3.5 6.5"/></svg></span><h3 data-i18n="s4t">Consultoria e acessibilidade</h3><p data-i18n="s4p">Revisão de arquitetura, code review, testes automatizados e auditorias de acessibilidade com base na WCAG, para apps e sites que todo mundo consegue usar.</p><div class="tags"><span>WCAG</span><span>VoiceOver</span><span>XCTest</span></div></li>
   </ul>
 </section>
 
@@ -310,7 +101,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <h2 id="h-prj" class="rv">Atelier Mareh</h2>
     <p class="sub rv" data-i18n="fP">Site para um estúdio de arquitetura de interiores em São Paulo. Apresenta o portfólio com a calma e o cuidado que o estúdio entrega nas obras, e leva o visitante até uma conversa.</p>
     <p class="rv"><a class="lnk" href="https://www.ateliermareh.com/" rel="noopener"><span data-i18n="fCta">Visitar o Atelier Mareh</span><span class="sr" data-i18n="newTab">(site externo)</span></a></p>
-    <div class="web shot" id="shot" aria-hidden="true"><div class="t"><i></i><i></i><i></i><span>ateliermareh.com</span></div>
+    <div class="web shot fx-neon" id="shot" aria-hidden="true"><div class="t"><i></i><i></i><i></i><span>ateliermareh.com</span></div>
       <div class="site"><div class="nv"><b>ATELIER MAREH</b><span>Portfólio · Processo · Contato</span></div><p class="big">Arquitetura de interiores com alma</p><div class="ims"><i></i><span><i></i><i></i></span></div></div></div>
     <ul class="pts"><li class="rv" data-i18n="fL1">Portfólio de projetos com fotos em destaque</li><li class="rv" style="--d:.1s" data-i18n="fL2">Página de processo em cinco etapas, do briefing à entrega</li><li class="rv" style="--d:.2s" data-i18n="fL3">Contato direto por WhatsApp e e-mail</li></ul>
   </div>
@@ -321,10 +112,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <h2 id="h-exp0" class="rv" data-i18n="expT">Experiência que vai para o seu projeto</h2>
     <p class="sub rv" style="max-width:36ch;margin-top:16px" data-i18n="expP">Sete anos no Itaú Unibanco, de júnior a tech lead, construindo componentes e jornadas usados em vários apps do banco. Os números vêm desse trabalho.</p>
     <ul class="ngrid">
-      <li class="rv"><b data-count="60" data-suf="%">60%</b><span data-i18n="w1">a mais de conversão em fluxos otimizados com testes A/B</span></li>
-      <li class="rv" style="--d:.08s"><b data-count="25" data-suf="%">25%</b><span data-i18n="w2">menos tempo de desenvolvimento com componentes reutilizáveis</span></li>
-      <li class="rv" style="--d:.16s"><b style="font-size:clamp(34px,4vw,54px);padding-top:.2em">80–90%</b><span data-i18n="w3">de cobertura de código com testes unitários e de snapshot</span></li>
-      <li class="rv" style="--d:.24s"><b data-count="8">8</b><span data-i18n="f1">anos em produção</span></li>
+      <li class="rv fx-neon fx-tilt"><b data-count="60" data-suf="%">60%</b><span data-i18n="w1">a mais de conversão em fluxos otimizados com testes A/B</span></li>
+      <li class="rv fx-neon fx-tilt" style="--d:.08s"><b data-count="25" data-suf="%">25%</b><span data-i18n="w2">menos tempo de desenvolvimento com componentes reutilizáveis</span></li>
+      <li class="rv fx-neon fx-tilt" style="--d:.16s"><b style="font-size:clamp(34px,4vw,54px);padding-top:.2em">80–90%</b><span data-i18n="w3">de cobertura de código com testes unitários e de snapshot</span></li>
+      <li class="rv fx-neon fx-tilt" style="--d:.24s"><b data-count="8">8</b><span data-i18n="f1">anos em produção</span></li>
     </ul>
   </div>
 </section>
@@ -333,14 +124,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <div class="wrap">
     <h2 id="h-exp" class="rv" data-i18n="nav3">Experiência</h2>
     <ol class="tl">
-      <li class="rv"><time data-i18n="t0d">2026 – hoje</time><div><h3 data-i18n="t0t">Senior iOS Engineer e freelancer</h3><p class="d" data-i18n="t0p">Engenheiro iOS sênior em tempo integral, com projetos freelance em paralelo e tempo reservado para cada cliente.</p></div></li>
-      <li class="rv"><time>2018 – 2026</time><div><h3 data-i18n="t1t">Tech Lead e iOS Engineer, de júnior a sênior</h3><p class="org">Itaú Unibanco</p><p class="d" data-i18n="t1p">Liderança técnica, mentoria, componentes reutilizáveis para vários apps do banco, testes A/B com Firebase e GA4, migração de Objective-C para Swift e acessibilidade seguindo a WCAG. Câmbio, cartões, empréstimos, renegociação e portabilidade de salário.</p></div></li>
-      <li class="rv"><time>2018</time><div><h3>iOS Engineer</h3><p class="org">Meta IT</p><p class="d" data-i18n="t2p">Apps iOS em Swift para um grande grupo de mídia, dashboards em AngularJS e performance em apps React Native.</p></div></li>
-      <li class="rv"><time>2017 – 2018</time><div><h3 data-i18n="t3t">iOS e Web Developer</h3><p class="org">Poggers</p><p class="d" data-i18n="t3p">Seis apps entregues para clientes diferentes, além de sistemas web em JavaScript e Java e um app híbrido com Ionic.</p></div></li>
+      <li class="rv fx-neon fx-tilt"><time data-i18n="t0d">2026 – hoje</time><div><h3 data-i18n="t0t">Senior iOS Engineer e freelancer</h3><p class="d" data-i18n="t0p">Engenheiro iOS sênior em tempo integral, com projetos freelance em paralelo e tempo reservado para cada cliente.</p></div></li>
+      <li class="rv fx-neon fx-tilt"><time>2018 – 2026</time><div><h3 data-i18n="t1t">Tech Lead e iOS Engineer, de júnior a sênior</h3><p class="org">Itaú Unibanco</p><p class="d" data-i18n="t1p">Liderança técnica, mentoria, componentes reutilizáveis para vários apps do banco, testes A/B com Firebase e GA4, migração de Objective-C para Swift e acessibilidade seguindo a WCAG. Câmbio, cartões, empréstimos, renegociação e portabilidade de salário.</p></div></li>
+      <li class="rv fx-neon fx-tilt"><time>2018</time><div><h3>iOS Engineer</h3><p class="org">Meta IT</p><p class="d" data-i18n="t2p">Apps iOS em Swift para um grande grupo de mídia, dashboards em AngularJS e performance em apps React Native.</p></div></li>
+      <li class="rv fx-neon fx-tilt"><time>2017 – 2018</time><div><h3 data-i18n="t3t">iOS e Web Developer</h3><p class="org">Poggers</p><p class="d" data-i18n="t3p">Seis apps entregues para clientes diferentes, além de sistemas web em JavaScript e Java e um app híbrido com Ionic.</p></div></li>
     </ol>
-    <div class="os rv"><div><h3>iOS Interview Challenges</h3><p data-i18n="oP">Um guia aberto para quem está se preparando para entrevistas iOS: desafios técnicos de empresas reais, materiais de estudo, kit de entrevista e desenvolvedores para acompanhar.</p></div><a class="lnk" href="https://github.com/LiamGuedes/iOS-Interview-Challenges" rel="noopener" data-i18n="oM1">56 estrelas no GitHub</a></div>
+    <div class="os rv fx-neon fx-tilt"><div><h3>iOS Interview Challenges</h3><p data-i18n="oP">Um guia aberto para quem está se preparando para entrevistas iOS: desafios técnicos de empresas reais, materiais de estudo, kit de entrevista e desenvolvedores para acompanhar.</p></div><a class="lnk" href="https://github.com/LiamGuedes/iOS-Interview-Challenges" rel="noopener" data-i18n="oM1">56 estrelas no GitHub</a></div>
     <h3 class="sr" data-i18n="eduT">Formação</h3>
-    <ul class="more"><li class="rv"><b data-i18n="e1">Pós-graduação em Engenharia de Software</b><span>FIA Business School, 2023</span></li><li class="rv"><b data-i18n="e2">Pós-graduação em Liderança e Gestão Estratégica</b><span>FIA Business School, 2026</span></li><li class="rv"><b data-i18n="e3">Inglês C1 e certificação AI Fluency</b><span>EF SET, Anthropic</span></li></ul>
+    <ul class="more"><li class="rv fx-neon fx-tilt"><b data-i18n="e1">Pós-graduação em Engenharia de Software</b><span>FIA Business School, 2023</span></li><li class="rv fx-neon fx-tilt"><b data-i18n="e2">Pós-graduação em Liderança e Gestão Estratégica</b><span>FIA Business School, 2026</span></li><li class="rv fx-neon fx-tilt"><b data-i18n="e3">Inglês C1 e certificação AI Fluency</b><span>EF SET, Anthropic</span></li></ul>
     <h3 class="sr" data-i18n="stackT">Tecnologias</h3>
     <ul class="chips"><li>Swift</li><li>SwiftUI</li><li>UIKit</li><li>Objective-C</li><li>XCTest</li><li>Flutter</li><li>React Native</li><li>React</li><li>Python</li><li>Firebase</li><li>Figma</li><li>Claude Code</li></ul>
   </div>
@@ -363,12 +154,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <div class="wrap">
     <h2 id="h-ct" class="rv" data-i18n="aCtT">Vamos conversar.</h2>
     <p class="sub rv" data-i18n="ctP">Poucas linhas bastam. Respondo em até um dia útil, em português ou inglês.</p>
-    <div class="ctas rv"><a class="pill wa" href="https://wa.me/5511960621061" rel="noopener" data-i18n="ctCta">Chamar no WhatsApp</a></div>
+    <div class="ctas rv"><a class="pill wa fx-btn" href="https://wa.me/5511960621061" rel="noopener" data-i18n="ctCta">Chamar no WhatsApp</a></div>
     <ul class="ways">
-      <li class="rv"><span class="lb">E-mail</span><a href="mailto:liam.guedes.cunha@gmail.com">liam.guedes.cunha@gmail.com</a><button type="button" data-copy="liam.guedes.cunha@gmail.com" data-i18n="copy">Copiar</button></li>
-      <li class="rv" style="--d:.06s"><span class="lb">WhatsApp</span><a class="wa" href="https://wa.me/5511960621061" rel="noopener">+55 11 96062-1061</a><button type="button" data-copy="+55 11 96062-1061" data-i18n="copy">Copiar</button></li>
-      <li class="rv" style="--d:.12s"><span class="lb">LinkedIn</span><a href="https://www.linkedin.com/in/liamguedes" rel="noopener">in/liamguedes</a></li>
-      <li class="rv" style="--d:.18s"><span class="lb">GitHub</span><a href="https://github.com/LiamGuedes" rel="noopener">LiamGuedes</a></li>
+      <li class="rv fx-neon fx-tilt"><span class="lb">E-mail</span><a href="mailto:liam.guedes.cunha@gmail.com">liam.guedes.cunha@gmail.com</a><button type="button" data-copy="liam.guedes.cunha@gmail.com" data-i18n="copy">Copiar</button></li>
+      <li class="rv fx-neon fx-tilt" style="--d:.06s"><span class="lb">WhatsApp</span><a class="wa" href="https://wa.me/5511960621061" rel="noopener">+55 11 96062-1061</a><button type="button" data-copy="+55 11 96062-1061" data-i18n="copy">Copiar</button></li>
+      <li class="rv fx-neon fx-tilt" style="--d:.12s"><span class="lb">LinkedIn</span><a href="https://www.linkedin.com/in/liamguedes" rel="noopener">in/liamguedes</a></li>
+      <li class="rv fx-neon fx-tilt" style="--d:.18s"><span class="lb">GitHub</span><a href="https://github.com/LiamGuedes" rel="noopener">LiamGuedes</a></li>
     </ul>
     <p class="sr" role="status" id="live"></p>
   </div>
@@ -376,7 +167,27 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </main>
 <footer><div class="wrap"><p>© <span id="yr">2026</span> LiamGuedes · Willian Cunha · São Paulo, Brasil</p><p data-i18n="foot">Site feito à mão, sem rastreadores.</p></div></footer>
 
+
+<button type="button" class="mode-toggle fx-glass" id="pkMode" aria-pressed="false">Modo claro</button>
+<script>
+(() => {
+  const root = document.documentElement, mb = document.getElementById('pkMode');
+  const setMode = m => {
+    if (m === 'light') root.dataset.mode = 'light'; else delete root.dataset.mode;
+    mb.setAttribute('aria-pressed', String(m === 'light'));
+    mb.textContent = m === 'light' ? 'Modo escuro' : 'Modo claro';
+    document.querySelector('meta[name="theme-color"]').content = m === 'light' ? '#ffffff' : '#17191e';
+    const u = new URL(location.href); u.searchParams.set('mode', m);
+    try { history.replaceState(null, '', u); } catch (e) {}
+    document.dispatchEvent(new Event('lg:theme'));
+  };
+  mb.addEventListener('click', () => setMode(root.dataset.mode === 'light' ? 'dark' : 'light'));
+  setMode(new URLSearchParams(location.search).get('mode') === 'light' ? 'light' : 'dark');
+})();
+</script>
 <script src="i18n.js"></script>
+<script src="design-system/effects.js" defer></script>
+<script src="design-system/pixel-waves.js" defer></script>
 <script>
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;

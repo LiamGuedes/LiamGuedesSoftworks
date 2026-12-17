@@ -5,7 +5,7 @@
 (() => {
   if (!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const lenis = new Lenis({ lerp: .1, wheelMultiplier: 1, smoothWheel: true, syncTouch: false, autoRaf: true,
-    prevent: node => node.closest && !!node.closest('[data-lenis-prevent], .gal') });
+    prevent: node => node.closest && !!node.closest('[data-lenis-prevent]') });
   window.LGScroll = lenis;
   lenis.scrollTo(0, { immediate: true, force: true }); // start at the hero
 

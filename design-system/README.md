@@ -15,12 +15,15 @@ O site consome tudo daqui. Abra `index.html` nesta pasta para ver a documentaç�
 <link rel="stylesheet" href="design-system/nav-island.css">
 <link rel="stylesheet" href="design-system/wa-fab.css">
 <link rel="stylesheet" href="design-system/liquid-glass.css">
+<link rel="stylesheet" href="design-system/service-rail.css">
 <link rel="stylesheet" href="design-system/vendor/lenis.css">
 <script src="design-system/effects.js" defer></script>
 <script src="design-system/pixel-waves.js" defer></script>
 <script src="design-system/nav-island.js" defer></script>
 <script src="design-system/wa-fab.js" defer></script>
 <script src="design-system/liquid-glass.js" defer></script>
+<script src="design-system/service-content.js" defer></script>
+<script src="design-system/service-rail.js" defer></script>
 <script src="design-system/vendor/lenis.min.js" defer></script>
 <script src="design-system/smooth-scroll.js" defer></script>
 ```
@@ -103,7 +106,7 @@ Um botão de vidro oliva fixo no canto inferior direito, com o ícone do WhatsAp
 
 ## Scroll suave (`smooth-scroll.js`)
 
-Uso o Lenis (MIT, em `vendor/`) para dar inércia à rolagem com mouse e trackpad. No toque, o scroll continua sendo o nativo do iOS e do Android, porque nada é mais fluido que ele. Teclado, barra de rolagem e busca na página seguem nativos. Links internos deslizam até a seção e depois movem o foco para ela, para quem navega por teclado ou leitor de tela. A galeria horizontal de serviços fica de fora, e com movimento reduzido o Lenis nem é carregado.
+Uso o Lenis (MIT, em `vendor/`) para dar inércia à rolagem com mouse e trackpad. No toque, o scroll continua sendo o nativo do iOS e do Android, porque nada é mais fluido que ele. Teclado, barra de rolagem e busca na página seguem nativos. Links internos deslizam até a seção e depois movem o foco para ela, para quem navega por teclado ou leitor de tela. Com movimento reduzido o Lenis nem é carregado.
 
 ## Onda no hero (`pixel-waves.js`)
 
@@ -131,3 +134,38 @@ Os botões usam `--radius-button` (cápsula, no estilo da Apple), enquanto cart�
 
 A página sempre abre no topo, no hero: a restauração de rolagem do navegador está desligada, um `#âncora` no endereço é ignorado ao carregar e o scroll suave também começa do zero.
 
+
+## Serviços em cards (`service-rail.css` / `.js`)
+
+Cada um dos dez serviços tem o seu card, com ícone, título, texto e tags. Os cards correm devagar da direita para a esquerda, sem fim. A fileira para quando o mouse passa por cima, quando o foco do teclado entra nela e quando o dedo toca. Com movimento reduzido, a fileira não corre sozinha e dá para arrastar ou rolar.
+
+A fileira tem duas cópias dos cards. O ponto de recomeço é medido pela distância entre a primeira cópia e a segunda, então não há salto, e as duas cópias têm o mesmo efeito de hover e inclinação.
+
+Os cards usam o mesmo efeito dos outros cards da página: a borda `fx-neon` e a inclinação 3D `fx-tilt` com reflexo (`effects.css`). Quem recebe o ponteiro é uma caixa externa que não se mexe, e só o card dentro dela gira, então não pisca. No toque, nada inclina.
+
+Os textos, em português e em inglês, ficam em `design-system/service-content.js`. Para mudar um serviço, é só editar esse arquivo.
+
+```html
+<section class="rail" id="servicos" aria-labelledby="h-rail">
+  <div class="wrap head"><div><h2 id="h-rail">…</h2><p class="sub">…</p></div></div>
+  <div class="rl" data-rail role="region"><ul class="rl-track"></ul></div>
+</section>
+```
+
+## Componente: janela com animação (`components/service-modal/`)
+
+Guardei a janela que cresce a partir de um elemento e volta para ele ao fechar. A página usa essa janela na seção "Apps em que trabalhei": cada app abre uma janela com o que eu fiz. Cada modal lista os fluxos em que trabalhei e os números, sem botão de WhatsApp. Os textos (PT e EN) ficam em `design-system/apps-content.js` e o clique é ligado em `design-system/apps-modal.js`. Na Experiência, cada empresa tem o logo e as bolinhas dos apps (`.bub`). O HTML, o CSS e o JS são separados, e `LGModal.open({ from, art, data })` abre a janela a partir de qualquer elemento. O `service-modal.js` carrega o HTML com `fetch`, então precisa de http(s). O arquivo `service-modal.html` mostra uma amostra quando aberto por um servidor.
+
+## Rolagem fluida
+
+O Lenis cuida da rolagem em toda a página, inclusive sobre a fileira de serviços. Antes eu tinha deixado a fileira fora do Lenis, e isso fazia o scroll vertical brigar com a rolagem suave sempre que o mouse estava sobre ela. As bordas neon só giram enquanto o card está com o mouse ou o foco em cima, e a inclinação 3D só cria camadas durante o toque do mouse. Assim uma página com vinte cards continua leve para rolar.
+
+## Vidro neutro e emendas entre seções
+
+O liquid glass agora é transparente, no estilo da Apple, com brilho nas bordas. O verde fica só nos elementos em que você clica (`a.lq` e `button.lq`) e no indicador de seleção. As seções com fundo próprio entram e saem em degradê, e as camadas do hero somem aos poucos no fim, então nenhuma seção começa numa linha marcada.
+
+## Efeitos novos
+
+- `design-system/scroll-in.js`: elementos com `[data-slide]` entram da esquerda aos poucos, conforme a rolagem (usa a propriedade `translate`, então não briga com a inclinação 3D). Usado nos cards da Experiência.
+- As modais dos apps mostram resumo, os fluxos como tags, os números e a bandeira do país (`apps-content.js`, campo `c`).
+- A faixa de tecnologias usa ícones SVG inline (cor do tema, via `fill`). Faltam ícones para SwiftUI, Objective-C, XCTest e React Native.

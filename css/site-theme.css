@@ -3,13 +3,10 @@
 .scr,.ai,.ai .b span{color:#2c2929}
 .scr .go,.ai .u span{background:#1f2228;color:#fff}
 .hero{position:relative;overflow:hidden;isolation:isolate;padding-bottom:clamp(90px,14vw,180px)}
-.gal li,.ways li,.ngrid li,.tl li,.os,.more li{background:linear-gradient(180deg,rgb(255 255 255/.045),rgb(255 255 255/.015));box-shadow:0 0 0 1px var(--glass-border)}
-.gal li:hover{transform:perspective(1000px) rotateX(var(--fx-rx,0deg)) rotateY(var(--fx-ry,0deg))}
-.gal{perspective:1200px}
+.rl-card,.ways li,.ngrid li,.tl li,.os,.more li{background:linear-gradient(180deg,rgb(255 255 255/.045),rgb(255 255 255/.015));box-shadow:0 0 0 1px var(--glass-border)}
 .icons .ic{box-shadow:0 18px 50px -18px rgb(var(--glow-rgb)/.35),0 0 0 1px rgb(255 255 255/.08)}
 .shot{box-shadow:0 0 0 1px rgb(255 255 255/.08),0 40px 120px -30px rgb(var(--glow-rgb)/.35)}
 .ngrid li{border-radius:var(--radius-lg);padding:26px 24px}
-.stmt .w.acc.lit{color:var(--glow-a);text-shadow:0 0 30px rgb(var(--glow-rgb)/.45)}
 .steps::after{background:linear-gradient(90deg,var(--color-accent),var(--glow-a));box-shadow:0 0 12px var(--glow-a)}
 .steps li.on .n{box-shadow:0 0 0 4px rgb(var(--glow-rgb)/.15),0 0 24px var(--glow-a)}
 .feat{background:transparent}
@@ -21,5 +18,12 @@
 /* Light/dark toggle */
 
 /* Light mode page tweaks */
-:root[data-mode="light"] .gal li,:root[data-mode="light"] .ways li,:root[data-mode="light"] .ngrid li,:root[data-mode="light"] .tl li,:root[data-mode="light"] .os,:root[data-mode="light"] .more li{background:var(--color-surface)}
+:root[data-mode="light"] .rl-card,:root[data-mode="light"] .ways li,:root[data-mode="light"] .ngrid li,:root[data-mode="light"] .tl li,:root[data-mode="light"] .os,:root[data-mode="light"] .more li{background:var(--color-surface)}
 :root[data-mode="light"] .feat{background:var(--color-bg-inverse)}
+
+/* Section seams: sections with their own background fade in and out of the page instead of starting on a hard line */
+.apps,.exp,.ct,:root[data-mode="light"] .feat{--seam:clamp(90px,12vw,180px);background:linear-gradient(180deg,transparent,var(--sec) var(--seam),var(--sec) calc(100% - var(--seam)),transparent)!important}
+.apps,.exp{--sec:var(--color-surface-alt)}
+.ct{--sec:var(--color-surface-highlight);background:linear-gradient(180deg,transparent,var(--sec) var(--seam))!important}
+:root[data-mode="light"] .feat{--sec:var(--color-bg-inverse)}
+footer{background:var(--color-surface-highlight)}

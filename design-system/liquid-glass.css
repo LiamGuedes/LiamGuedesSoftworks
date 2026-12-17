@@ -12,14 +12,17 @@
   --lq-sheen:rgb(255 255 255/.14);
   --lq-shadow:0 10px 28px -12px rgb(0 0 0/.55);
 }
-:root{--lq-tint-a:rgb(var(--olive-rgb)/.16);--lq-tint-b:rgb(var(--olive-rgb)/.06);--lq-edge:rgb(var(--olive-rgb)/.35)}
-:root[data-mode="light"]{--lq-rim:rgb(255 255 255/1);--lq-sheen:rgb(255 255 255/.55);--lq-shadow:0 10px 26px -14px rgb(63 67 39/.35);
-  --lq-tint-a:rgb(var(--olive-rgb)/.2);--lq-tint-b:rgb(var(--olive-rgb)/.08);--lq-edge:rgb(105 112 70/.35)}
+:root{--lq-tint-a:rgb(255 255 255/.09);--lq-tint-b:rgb(255 255 255/.025);--lq-edge:rgb(255 255 255/.16);--lq-glow:rgb(255 255 255/.22)}
+:root[data-mode="light"]{--lq-rim:rgb(255 255 255/1);--lq-sheen:rgb(255 255 255/.7);--lq-shadow:0 10px 30px -14px rgb(23 25 30/.28);
+  --lq-tint-a:rgb(255 255 255/.62);--lq-tint-b:rgb(255 255 255/.32);--lq-edge:rgb(23 25 30/.1);--lq-glow:rgb(255 255 255/.9)}
+/* Green only where you act: buttons and links styled as glass get the olive tint */
+.lq:is(a,button){--lq-tint-a:rgb(var(--olive-rgb)/.2);--lq-tint-b:rgb(var(--olive-rgb)/.07);--lq-edge:rgb(var(--olive-rgb)/.38);--lq-glow:rgb(var(--olive-rgb)/.35)}
+:root[data-mode="light"] .lq:is(a,button){--lq-tint-a:rgb(var(--olive-rgb)/.24);--lq-tint-b:rgb(var(--olive-rgb)/.1);--lq-edge:rgb(105 112 70/.38)}
 
 /* Greenish glass: an olive tint layered over the background colour of each control */
 .lq{position:relative;isolation:isolate;background-image:linear-gradient(170deg,var(--lq-tint-a),var(--lq-tint-b));
-  -webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);
-  box-shadow:inset 0 1px 0 rgb(255 255 255/.2),inset 0 -1px 1px rgb(255 255 255/.06),inset 0 0 0 1px var(--lq-edge),var(--lq-shadow)}
+  -webkit-backdrop-filter:blur(10px) saturate(180%);backdrop-filter:blur(10px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.28),inset 0 -1px 0 rgb(255 255 255/.07),inset 0 0 0 1px var(--lq-edge),inset 0 0 12px -4px var(--lq-glow),var(--lq-shadow)}
 .lq-refract .lq{-webkit-backdrop-filter:url(#lq-lens) blur(1.5px) saturate(175%) brightness(1.05);backdrop-filter:url(#lq-lens) blur(1.5px) saturate(175%) brightness(1.05)}
 
 /* Inner sheen: light pooling at the top of the glass */
@@ -27,7 +30,7 @@
   background:radial-gradient(90% 70% at 50% -15%,var(--lq-sheen),transparent 65%)}
 /* Rim: a thin edge that catches the light where the pointer is */
 .lq::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;
-  background:radial-gradient(140px circle at var(--mx,50%) var(--my,-20%),var(--lq-rim),rgb(var(--olive-rgb)/.35) 45%,rgb(var(--olive-rgb)/.12) 75%);
+  background:radial-gradient(140px circle at var(--mx,50%) var(--my,-20%),var(--lq-rim),var(--lq-edge) 45%,transparent 80%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.75;transition:opacity .3s}
 .lq:hover::after,.lq:focus-visible::after{opacity:1}

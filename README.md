@@ -51,7 +51,11 @@ design-system/
 ├── wa-fab.css / .js        botão flutuante do WhatsApp
 ├── smooth-scroll.js        scroll com inércia (Lenis, em vendor/)
 ├── liquid-glass.css / .js  vidro com refração, brilho na borda e toque elástico
+├── service-rail.css / .js   os dez serviços em cards que correm sozinhos
+├── service-content.js      textos dos serviços (PT e EN)
 └── vendor/                 Lenis 1.3.31, licença MIT
+components/
+└── service-modal/          janela com animação, usada nos apps em que trabalhei (HTML, CSS e JS próprios)
 ```
 
 **Por que tokens semânticos.** Os componentes nunca usam uma cor direto. Eles usam `--color-accent`, `--color-text-muted` ou `--color-surface`. É a mesma ideia de um asset catalog com cores nomeadas no iOS. Para chegar nesta paleta, eu testei mais de dez variações (rubi, creme, neon, aurora e nove cores de destaque), e cada troca foi só um arquivo de tema, sem mexer em nenhum componente.
@@ -115,12 +119,26 @@ Acessibilidade é parte do meu trabalho no iOS, com VoiceOver, Dynamic Type e WC
 
 - contraste AA verificado em todos os pares de texto, nos dois modos;
 - HTML semântico com landmarks, títulos em ordem e um link "pular para o conteúdo";
-- foco visível em todos os controles e navegação completa pelo teclado, incluindo a galeria de serviços;
+- foco visível em todos os controles e navegação completa pelo teclado, incluindo a fileira de serviços;
 - alvos de toque de no mínimo 44 px, como pede a Apple;
 - ilustrações decorativas com `aria-hidden` e textos alternativos onde a imagem tem significado;
 - nenhuma informação transmitida só por cor ou só por movimento.
 
 ---
+
+## A ordem das seções
+
+A página conta uma história em ordem, e cada seção termina preparando a próxima:
+
+1. **Hero**: a promessa, apps que as pessoas gostam de usar.
+2. **Serviços**: o que eu faço, em cards que correm devagar e param ao passar o mouse.
+3. **Apps em que trabalhei**: para quem eu já fiz, com milhões de usuários.
+4. **Experiência**: os números e a trajetória por trás desses apps.
+5. **Projeto em destaque**: o mesmo cuidado, num projeto menor.
+6. **Como trabalho**: como seria trabalhar comigo.
+7. **Contato**: o convite para conversar.
+
+Os links da navbar seguem essa ordem. Não existe mais uma seção separada só com uma frase nem uma galeria que repete os serviços.
 
 ## Bilíngue sem biblioteca
 
@@ -150,3 +168,7 @@ Os ícones de Itaú, iti, Itaú Empresas, Domino's e Porto aparecem porque traba
 
 **Willian Cunha · LiamGuedes**
 [liamguedes.com](https://liamguedes.com) · [LinkedIn](https://www.linkedin.com/in/liamguedes) · [GitHub](https://github.com/LiamGuedes) · liam.guedes.cunha@gmail.com
+
+## Formação e tecnologias
+
+A seção `#formacao` lista Fatec, FIA, EBAC e o certificado de inglês C1 da EF. Logo abaixo, a faixa de tecnologias passa continuamente (`.stackband`, CSS puro; pausa com o mouse e fica estática com movimento reduzido). O botão do WhatsApp fica fixo no canto inferior direito (`.wa-fab.lq` precisa de `position:fixed`, porque o `.lq` do liquid-glass define `relative`).

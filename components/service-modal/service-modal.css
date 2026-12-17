@@ -1,0 +1,46 @@
+/* =========================================================
+   Service modal component (service-modal.html + service-modal.js)
+   A window that grows out of the element that opened it and goes back
+   when it closes, like a Mac window. Only clip-path and opacity animate,
+   so the content never re-flows during the motion.
+   ========================================================= */
+.md{position:fixed;inset:0;z-index:200}
+.md[hidden]{display:none}
+.md-back{position:absolute;inset:0;background:rgb(10 11 13/.62);will-change:opacity}
+:root[data-mode="light"] .md-back{background:rgb(31 34 40/.28)}
+.md-win{position:absolute;will-change:clip-path;overflow:hidden;border-radius:24px;display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);outline:0;
+  background:var(--color-surface);box-shadow:inset 0 0 0 1px var(--color-border);color:var(--color-text)}
+:root[data-mode="light"] .md-win{background:#fff}
+.md-art{position:relative;container-type:inline-size;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(90% 70% at 50% 0%,rgb(var(--olive-rgb)/.24),transparent 75%),rgb(var(--olive-rgb)/.06)}
+.md-art .sv-dev[data-shape=phone]{--pw:46cqi}
+.md-art .sv-dev[data-shape=ipad]{--iw:88cqi}
+.md-art .sv-dev[data-shape=mac]{--mw:90cqi}
+.md-art .sv-dev[data-shape=watch]{--ww:46cqi}
+.md-body{overflow-y:auto;overscroll-behavior:contain;padding:clamp(24px,3.4vw,40px);padding-top:clamp(28px,3.6vw,44px)}
+.md-in h3{font-size:clamp(24px,2.8vw,32px);line-height:1.12;letter-spacing:-.03em;font-weight:700;margin:0;padding-right:44px}
+.md-lead{font-size:16px;line-height:1.45;color:var(--color-text-muted);margin:8px 0 0}
+.md-in h4{font-size:13px;font-weight:600;letter-spacing:0;margin:24px 0 8px;color:var(--color-text-secondary)}
+.md-in ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+.md-in ol li{counter-increment:s;position:relative;padding-left:34px;font-size:15px;line-height:1.45}
+.md-in ol li::before{content:counter(s);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--color-accent-soft);color:var(--color-text)}
+.md-get{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.md-get li{position:relative;padding-left:26px;font-size:15px;line-height:1.4}
+.md-get li::before{content:"";position:absolute;left:2px;top:.35em;width:10px;height:6px;border-left:2px solid var(--color-accent);border-bottom:2px solid var(--color-accent);rotate:-45deg}
+:root[data-mode="light"] .md-get li::before{border-color:var(--olive-dark)}
+.md-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.md-tags span{font-size:12.5px;padding:4px 10px;border-radius:99px;background:var(--color-control);color:var(--color-text-secondary)}
+.md-cta{display:inline-flex;margin-top:24px}
+.md-x{position:absolute;right:14px;top:14px;z-index:5;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;color:var(--color-text);cursor:pointer;padding:0}
+.md-x svg{width:14px;height:14px}
+html.md-lock{overflow:hidden;scrollbar-gutter:stable}
+:root[data-mode="light"] .md-art .sv-dev{box-shadow:0 0 0 1px #c7c7cc,0 0 0 2px #1d1d1f,0 30px 50px -28px rgb(31 34 40/.4)}
+
+
+@media (max-width:720px){
+  .md-win{grid-template-columns:1fr;grid-template-rows:190px minmax(0,1fr)}
+  .md-art .sv-dev[data-shape=phone]{--pw:92px;align-self:start;margin-top:22px}
+  .md-art .sv-dev[data-shape=ipad]{--iw:210px}.md-art .sv-dev[data-shape=mac]{--mw:230px}.md-art .sv-dev[data-shape=watch]{--ww:100px}
+  .md-art:has(.sv-dev[data-shape=phone]){place-items:start center}
+}
+.md-x:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}

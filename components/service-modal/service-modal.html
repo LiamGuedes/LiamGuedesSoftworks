@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Componente: janela de serviço</title>
+<link rel="stylesheet" href="../../design-system/foundations.css">
+<link rel="stylesheet" href="../../design-system/themes/grafite.css">
+<link rel="stylesheet" href="../../design-system/themes/grafite-oliva.css">
+<link rel="stylesheet" href="../../design-system/components.css">
+<link rel="stylesheet" href="../../design-system/liquid-glass.css">
+<link rel="stylesheet" href="service-modal.css">
+</head>
+<body>
+<!--
+  Janela de detalhes de um serviço. Este arquivo é o único dono do HTML dela.
+
+  Como funciona
+  - service-modal.js carrega este arquivo uma vez (fetch) e usa o <template> abaixo.
+  - Os campos com data-slot são preenchidos por LGModal.open({ ... }).
+  - O CSS fica em service-modal.css e a lógica em service-modal.js.
+  - Aberto direto no navegador (por um servidor), esta página mostra uma amostra.
+
+  Para usar em outro lugar do site:
+    LGModal.open({
+      from: elementoDeOndeAJanelaCresce,
+      art: '<div>…HTML do desenho…</div>',
+      data: { title, lead, howLabel, how: [], getLabel, get: [], tags: [], cta: { label, href }, closeLabel }
+    });
+-->
+<template id="lg-modal">
+  <div class="md" hidden>
+    <div class="md-back"></div>
+    <div class="md-win" role="dialog" aria-modal="true" aria-labelledby="md-t" tabindex="-1" data-lenis-prevent>
+      <div class="md-art" aria-hidden="true" data-slot="art"></div>
+      <div class="md-body">
+        <div class="md-in">
+          <h3 id="md-t" data-slot="title"></h3>
+          <p class="md-lead" data-slot="lead"></p>
+          <h4 data-slot="howLabel"></h4>
+          <ol data-slot="how"></ol>
+          <h4 data-slot="getLabel"></h4>
+          <ul class="md-get" data-slot="get"></ul>
+          <div class="md-tags" data-slot="tags"></div>
+          <a class="pill wa lq md-cta" data-slot="cta" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+      <button type="button" class="md-x lq" data-slot="close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</template>
+
+<main class="wrap" style="padding-block:48px">
+  <h1 style="font-size:28px">Janela de serviço</h1>
+  <p class="sub" style="margin-top:8px">Amostra do componente. No site, ela abre a partir de um card.</p>
+  <p style="margin-top:24px"><button type="button" id="demo" class="pill lq" style="min-height:44px;padding:0 18px;border:0;cursor:pointer">Abrir a janela</button></p>
+</main>
+<script src="service-modal.js"></script>
+<script>
+  document.getElementById('demo').addEventListener('click', function (e) {
+    LGModal.open({
+      from: e.currentTarget,
+      art: '<div class="sv-dev" data-shape="mac" style="width:200px;height:200px;border-radius:24px;background:#697046"></div>',
+      data: { title: 'Título do serviço', lead: 'Uma frase que explica o serviço.', howLabel: 'Como funciona', how: ['Primeiro passo', 'Segundo passo', 'Terceiro passo'],
+        getLabel: 'O que você recebe', get: ['Entrega um', 'Entrega dois'], tags: ['Swift', 'SwiftUI'], cta: { label: 'Conversar sobre isso', href: 'https://wa.me/5511960621061' }, closeLabel: 'Fechar' }
+    });
+  });
+</script>
+</body>
+</html>

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LiamGuedes · Apps, sites e IA sob medida</title>
-<meta name="claude:search" content="Apple-style portfolio and services site for a freelance iOS engineer. Dark graphite page with olive accents, glass buttons and an animated hero of flowing circle waves, with a light mode, a pinned scroll story where an iPhone and a browser come together, words that light up as you scroll, a row of app icons he has worked on, a swipeable services gallery and a contact section. Bilingual Portuguese and English. Also a developer portfolio or freelancer landing page.">
-<meta name="description" content="Willian Cunha (LiamGuedes), engenheiro iOS sênior com 8 anos de experiência. Apps iOS e multiplataforma, sites, automação com IA e consultoria em acessibilidade, como freelancer.">
+<meta name="claude:search" content="Apple-style portfolio and services site for a freelance iOS engineer. Dark graphite page with olive accents, glass buttons and an animated hero of flowing circle waves, with a light mode, a rail of service cards with real iPhone, iPad, Mac and Apple Watch screens, words that light up as you scroll, a row of app icons he has worked on, a swipeable services gallery and a contact section. Bilingual Portuguese and English. Also a developer portfolio or freelancer landing page.">
+<meta name="description" content="Willian Cunha (LiamGuedes), engenheiro iOS sênior com 9 anos de experiência. Apps iOS e multiplataforma, sites, automação com IA e consultoria em acessibilidade, como freelancer.">
 <meta name="theme-color" content="#17191e">
 <link rel="icon" href="design-system/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -34,6 +34,8 @@
 <link rel="stylesheet" href="design-system/nav-island.css">
 <link rel="stylesheet" href="design-system/wa-fab.css">
 <link rel="stylesheet" href="design-system/liquid-glass.css">
+<link rel="stylesheet" href="design-system/service-rail.css">
+<link rel="stylesheet" href="components/service-modal/service-modal.css">
 <link rel="stylesheet" href="design-system/vendor/lenis.css">
 </head>
 <body class="fx-ambient">
@@ -46,7 +48,7 @@ scrollTo(0,0);addEventListener("pageshow",()=>scrollTo(0,0));addEventListener("l
 <header class="nav-island"><div class="ni-shell lq"><div class="wrap bar">
   <a class="logo" href="#top"><i aria-hidden="true"></i>LiamGuedes</a>
   <nav aria-label="Principal" data-i18n-attr="aria-label:navLabel"><ul>
-    <li><a href="#servicos" data-i18n="nav1">Serviços</a></li><li><a href="#projetos" data-i18n="nav2">Projetos</a></li><li><a href="#experiencia" data-i18n="nav3">Experiência</a></li><li><a href="#processo" data-i18n="nav4">Como trabalho</a></li><li><a href="#contato" data-i18n="nav5">Contato</a></li>
+    <li><a href="#servicos" data-i18n="nav1">Serviços</a></li><li><a href="#apps" data-i18n="nav3">Experiência</a></li><li><a href="#projetos" data-i18n="nav2">Projetos</a></li><li><a href="#processo" data-i18n="nav4">Como trabalho</a></li><li><a href="#contato" data-i18n="nav5">Contato</a></li>
   </ul></nav>
   <div class="tools">
     <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR"><span aria-hidden="true">PT</span><span class="sr">Português</span></button><button type="button" data-lang="en" aria-pressed="false" lang="en"><span aria-hidden="true">EN</span><span class="sr">English</span></button></div>
@@ -67,61 +69,81 @@ scrollTo(0,0);addEventListener("pageshow",()=>scrollTo(0,0));addEventListener("l
   </div>
 </div>
 
-<div class="story" id="story">
-  <div class="pin">
-    <div class="scene" aria-hidden="true">
-      <div class="dev web"><div class="t"><i></i><i></i><i></i><span>ateliermareh.com</span></div>
-        <div class="site"><div class="nv"><b>ATELIER MAREH</b><span>Portfólio · Processo · Contato</span></div><p class="big">Arquitetura de interiores com alma</p><div class="ims"><i></i><span><i></i><i></i></span></div></div></div>
-      <div class="dev phone"><span class="isl"></span><div class="scr">
-        <p class="h">Olá, Ana</p><p class="s">Seus pedidos da semana</p>
-        <div class="row"><i style="background:#e9e1d3"></i><div><b>Ateliê</b><small>Entregue hoje</small></div><span class="a">R$ 240</span></div>
-        <div class="row"><i style="background:#dcd6cc"></i><div><b>Consultoria</b><small>Sexta, 10h</small></div><span class="a">R$ 480</span></div>
-        <div class="row"><i style="background:#efe6d6"></i><div><b>Assinatura</b><small>Renova em 3 dias</small></div><span class="a">R$ 59</span></div>
-        <div class="go">Confirmar pagamento</div>
-      </div></div>
-      <div class="dev ai"><p class="u"><span>Resuma os pedidos da semana</span></p><p class="b"><span>3 pedidos, R$ 779 no total. A consultoria de sexta ainda precisa de confirmação.</span></p></div>
-    </div>
-    <ul class="caps">
-      <li data-c="0"><b data-i18n="aCap1t">iOS nativo</b><span data-i18n="aCap1p">Swift e SwiftUI, com acessibilidade desde a primeira tela.</span></li>
-      <li data-c="1"><b data-i18n="aCap2t">Web</b><span data-i18n="aCap2p">Sites rápidos, responsivos e fáceis de atualizar.</span></li>
-      <li data-c="2"><b data-i18n="aCap3t">IA</b><span data-i18n="aCap3p">Automações e produtos com Claude, sempre com revisão humana.</span></li>
-    </ul>
+<section class="rail" id="servicos" aria-labelledby="h-rail">
+  <div class="wrap head">
+    <div><h2 id="h-rail" class="rv" data-i18n="bT">Do app à planilha</h2>
+    <p class="sub rv" data-i18n="bP">iPhone, iPad, Mac, Apple Watch, sites, sistemas e IA, feitos pela mesma pessoa do começo ao fim.</p></div>
   </div>
-</div>
-
-<section class="stmt" aria-label="Resumo"><div class="wrap"><p id="stmt" data-i18n="aStatement">Oito anos construindo apps usados por milhões de pessoas. Componentes reutilizáveis, testes de verdade e acessibilidade que agora vão para o seu projeto.</p></div></section>
+  <div class="rl" data-rail role="region" aria-label="Serviços" data-i18n-attr="aria-label:svLabel" tabindex="0"><ul class="rl-track"></ul></div>
+</section>
 
 <section class="apps" id="apps" aria-labelledby="h-apps">
   <div class="wrap">
     <h2 id="h-apps" class="rv" data-i18n="aAppsT">Apps em que trabalhei</h2>
-    <p class="sub rv" data-i18n="aAppsP">Apps de banco, seguros e delivery usados todos os dias no Brasil.</p>
+    <p class="sub rv" data-i18n="aAppsP">Nove anos construindo apps de banco, seguros, delivery e pagamentos, usados por milhões de pessoas no Brasil e no exterior. Clique em um app para ver o que eu fiz.</p>
     <ul class="icons" id="icons">
-      <li><span class="ic"><img src="img/itau.webp" alt="" width="140" height="140" loading="lazy"></span><b>Itaú</b></li>
-      <li><span class="ic"><img src="img/iti.webp" alt="" width="140" height="140" loading="lazy"></span><b>iti</b></li>
-      <li><span class="ic"><img src="img/itau-empresas.webp" alt="" width="140" height="140" loading="lazy"></span><b>Itaú Empresas</b></li>
-      <li><span class="ic"><img src="img/dominos.webp" alt="" width="140" height="140" loading="lazy"></span><b>Domino’s</b></li>
-      <li><span class="ic"><img src="img/porto.webp" alt="" width="140" height="140" loading="lazy"></span><b>Porto</b></li>
+      <li><button type="button" class="app" data-app="itau" aria-haspopup="dialog"><span class="ic"><img src="img/itau.webp" alt="" width="140" height="140" loading="lazy"></span><b>Itaú</b></button></li>
+      <li><button type="button" class="app" data-app="iti" aria-haspopup="dialog"><span class="ic"><img src="img/iti.webp" alt="" width="140" height="140" loading="lazy"></span><b>iti</b></button></li>
+      <li><button type="button" class="app" data-app="empresas" aria-haspopup="dialog"><span class="ic"><img src="img/itau-empresas.webp" alt="" width="140" height="140" loading="lazy"></span><b>Itaú Empresas</b></button></li>
+      <li><button type="button" class="app" data-app="dominos" aria-haspopup="dialog"><span class="ic"><img src="img/dominos.webp" alt="" width="140" height="140" loading="lazy"></span><b>Domino’s</b></button></li>
+      <li><button type="button" class="app" data-app="porto" aria-haspopup="dialog"><span class="ic"><img src="img/porto.webp" alt="" width="140" height="140" loading="lazy"></span><b>Porto</b></button></li>
+      <li><button type="button" class="app" data-app="visa" aria-haspopup="dialog"><span class="ic"><img src="img/visa.webp" alt="" width="140" height="140" loading="lazy"></span><b>Visa</b></button></li>
+      <li><button type="button" class="app" data-app="globoplay" aria-haspopup="dialog"><span class="ic"><img src="img/globoplay.webp" alt="" width="140" height="140" loading="lazy"></span><b>Globoplay</b></button></li>
     </ul>
     <p class="note" data-i18n="aAppsNote">As marcas pertencem aos seus donos. Trabalho feito como engenheiro, sem informações confidenciais.</p>
   </div>
 </section>
 
-<section class="svc" id="servicos" aria-labelledby="h-svc">
-  <div class="wrap top">
-    <div><h2 id="h-svc" class="rv" data-i18n="svcT">O que eu construo para você</h2><p class="sub rv" data-i18n="svcP">Para empresas, estúdios e fundadores que precisam de software bem feito, sem a estrutura de uma agência. Você fala direto com quem escreve o código.</p></div>
-    <div class="nav2"><button type="button" id="gp" aria-label="Anterior" data-i18n-attr="aria-label:aPrev">‹</button><button type="button" id="gn" aria-label="Próximo" data-i18n-attr="aria-label:aNext">›</button></div>
+<section class="nums" aria-labelledby="h-exp0">
+  <div class="wrap">
+    <h2 id="h-exp0" class="rv" data-i18n="expT">Experiência que vai para o seu projeto</h2>
+    <p class="sub rv" style="max-width:36ch;margin-top:16px" data-i18n="expP">Do Itaú à Visa, componentes reutilizáveis, testes de verdade, acessibilidade e IA no desenvolvimento. Os números vêm desse trabalho.</p>
+    <ul class="ngrid">
+      <li class="rv fx-neon fx-tilt"><b data-count="9">9</b><span data-i18n="n1">anos de experiência, desde 2017</span></li>
+      <li class="rv fx-neon fx-tilt" style="--d:.06s"><b data-count="60" data-suf="%">60%</b><span data-i18n="w1">a mais de conversão em fluxos otimizados com testes A/B</span></li>
+      <li class="rv fx-neon fx-tilt" style="--d:.12s"><b data-count="25" data-suf="%">25%</b><span data-i18n="w2">menos tempo de desenvolvimento com componentes reutilizáveis</span></li>
+      <li class="rv fx-neon fx-tilt" style="--d:.18s"><b data-count="40" data-suf="%">40%</b><span data-i18n="n2">menor: o app iti depois da migração para MVVM</span></li>
+      <li class="rv fx-neon fx-tilt"><b data-count="100" data-suf="%">100%</b><span data-i18n="n3">das features entregues acessíveis, segundo a WCAG AA</span></li>
+      <li class="rv fx-neon fx-tilt" style="--d:.06s"><b class="sm">80–100%</b><span data-i18n="n4">de cobertura de testes, do Itaú à Visa</span></li>
+      <li class="rv fx-neon fx-tilt" style="--d:.12s"><b data-count="2">2</b><span data-i18n="n5">dias entre uma feature entregue e a próxima, na Visa</span></li>
+      <li class="rv fx-neon fx-tilt" style="--d:.18s"><b data-count="20" data-suf="%">20%</b><span data-i18n="n6">mais velocidade com agentes de IA, na Domino’s</span></li>
+    </ul>
   </div>
-  <ul class="gal" id="gal" tabindex="0" aria-label="Serviços" data-i18n-attr="aria-label:nav1">
-    <li class="fx-neon fx-tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3"/></svg></span><h3 data-i18n="s1t">Apps mobile</h3><p data-i18n="s1p">Apps nativos para iPhone e iPad em Swift e SwiftUI, ou multiplataforma com Flutter e React Native quando faz mais sentido para o orçamento. Publicação na App Store e Google Play inclusa.</p><div class="tags"><span>Swift</span><span>SwiftUI</span><span>Flutter</span><span>React Native</span></div></li>
-    <li class="fx-neon fx-tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20"/></svg></span><h3 data-i18n="s2t">Sites e web apps</h3><p data-i18n="s2p">Sites institucionais, portfólios e sistemas web rápidos, responsivos e fáceis de atualizar, com SEO básico e design pensado junto com você.</p><div class="tags"><span>React</span><span>Next.js</span><span>Figma</span></div></li>
-    <li class="fx-neon fx-tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="3"/></svg></span><h3 data-i18n="s3t">Automação e produtos com IA</h3><p data-i18n="s3p">Automatizo tarefas repetitivas, integro modelos de IA ao seu fluxo e construo produtos com IA no centro, usando Claude e Claude Code para entregar mais rápido sem abrir mão da revisão humana.</p><div class="tags"><span>Claude</span><span>Claude Code</span><span>Python</span></div></li>
-    <li class="fx-neon fx-tilt"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5 8.5 21M12 14.5l3.5 6.5"/></svg></span><h3 data-i18n="s4t">Consultoria e acessibilidade</h3><p data-i18n="s4p">Revisão de arquitetura, code review, testes automatizados e auditorias de acessibilidade com base na WCAG, para apps e sites que todo mundo consegue usar.</p><div class="tags"><span>WCAG</span><span>VoiceOver</span><span>XCTest</span></div></li>
-  </ul>
+</section>
+
+<section class="exp" id="experiencia" aria-labelledby="h-exp">
+  <div class="wrap">
+    <h2 id="h-exp" class="rv" data-i18n="nav3">Experiência</h2>
+    <ol class="tl">
+      <li class="fx-neon fx-tilt" data-slide><time data-i18n="t0d">2026 – hoje</time><div><h3 data-i18n="t0t">AI Engineer</h3><p class="org"><span class="clogo" aria-hidden="true"><img src="img/ciet.webp" alt="" width="64" height="64" loading="lazy"></span>CI&amp;T</p><p class="d" data-i18n="t0p">Em tempo integral, em projetos de clientes globais: iOS na Domino’s, e IA na Porto e na Visa. Freelance em paralelo, com tempo reservado para cada cliente.</p><ul class="bub" aria-label="Apps" data-i18n-attr="aria-label:bubL"><li><img src="img/dominos.webp" alt="Domino’s" title="Domino’s" width="64" height="64" loading="lazy"></li><li><img src="img/porto.webp" alt="Porto" title="Porto" width="64" height="64" loading="lazy"></li><li><img src="img/visa.webp" alt="Visa" title="Visa" width="64" height="64" loading="lazy"></li></ul></div></li>
+      <li class="fx-neon fx-tilt" data-slide><time>2018 – 2026</time><div><h3 data-i18n="t1t">Tech Lead</h3><p class="org"><span class="clogo" aria-hidden="true"><img src="img/itau.webp" alt="" width="64" height="64" loading="lazy"></span>Itaú Unibanco</p><p class="d" data-i18n="t1p">Liderança técnica, mentoria, componentes reutilizáveis para vários apps do banco, testes A/B com Firebase e GA4, migração de Objective-C para Swift e acessibilidade seguindo a WCAG. Câmbio, cartões, empréstimos, renegociação e portabilidade de salário.</p><ul class="bub" aria-label="Apps" data-i18n-attr="aria-label:bubL"><li><img src="img/itau.webp" alt="Itaú" title="Itaú" width="64" height="64" loading="lazy"></li><li><img src="img/iti.webp" alt="iti" title="iti" width="64" height="64" loading="lazy"></li><li><img src="img/itau-empresas.webp" alt="Itaú Empresas" title="Itaú Empresas" width="64" height="64" loading="lazy"></li></ul></div></li>
+      <li class="fx-neon fx-tilt" data-slide><time>2018</time><div><h3>iOS Engineer</h3><p class="org"><span class="clogo" aria-hidden="true"><img src="img/meta-it.webp" alt="" width="64" height="64" loading="lazy"></span>Meta IT</p><p class="d" data-i18n="t2p">Apps iOS em Swift para a Globo, dashboards em AngularJS e performance em apps React Native. No Globoplay, correção de bugs e refactor de uma ferramenta interna de consumo de patrocínios para o setor de vendas.</p><ul class="bub" aria-label="Apps" data-i18n-attr="aria-label:bubL"><li><img src="img/globo.webp" alt="Globo" title="Globo" width="64" height="64" loading="lazy"></li><li><img src="img/globoplay.webp" alt="Globoplay" title="Globoplay" width="64" height="64" loading="lazy"></li></ul></div></li>
+      <li class="fx-neon fx-tilt" data-slide><time>2017 – 2018</time><div><h3 data-i18n="t3t">iOS e Web Developer</h3><p class="org"><span class="clogo" aria-hidden="true"><img src="img/poggers.webp" alt="" width="64" height="64" loading="lazy"></span>Poggers</p><p class="d" data-i18n="t3p">Seis apps entregues para clientes diferentes, além de sistemas web em JavaScript e Java e um app híbrido com Ionic.</p></div></li>
+    </ol>
+    <div class="os rv fx-neon fx-tilt"><div><h3>iOS Interview Challenges</h3><p data-i18n="oP">Um guia aberto para quem está se preparando para entrevistas iOS: desafios técnicos de empresas reais, materiais de estudo, kit de entrevista e desenvolvedores para acompanhar.</p></div><a class="lnk" href="https://github.com/LiamGuedes/iOS-Interview-Challenges" rel="noopener" data-i18n="oM1">56 estrelas no GitHub</a></div>
+  </div>
+</section>
+
+<section class="edu" id="formacao" aria-labelledby="h-edu">
+  <div class="wrap">
+    <h2 id="h-edu" class="rv" data-i18n="eduH">Formação</h2>
+    <ul class="more">
+      <li class="rv fx-neon fx-tilt"><span class="elogo"><img src="img/fatec.webp" alt="" width="64" height="64" loading="lazy"></span><div><b>Fatec</b><span data-i18n="eFa">Faculdade de Tecnologia, Zona Leste</span></div></li>
+      <li class="rv fx-neon fx-tilt"><span class="elogo"><img src="img/fia.webp" alt="" width="64" height="64" loading="lazy"></span><div><b>FIA Business School</b><span><i data-i18n="e1">Pós-graduação em Engenharia de Software</i>, 2023</span><span><i data-i18n="e2">Pós-graduação em Liderança e Gestão Estratégica</i>, 2026</span></div></li>
+      <li class="rv fx-neon fx-tilt"><span class="elogo"><img src="img/ebac.webp" alt="" width="64" height="64" loading="lazy"></span><div><b>EBAC</b><span data-i18n="eEb">Escola Britânica de Artes Criativas</span></div></li>
+      <li class="rv fx-neon fx-tilt"><span class="elogo txt" aria-hidden="true">C1</span><div><b data-i18n="e3">Certificado de inglês C1</b><span>EF SET</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="stackband" aria-labelledby="h-stack">
+  <h2 id="h-stack" class="sr" data-i18n="stackT">Tecnologias</h2>
+  <div class="mq"><ul class="mq-t"><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.508 0c-.287 0-.573 0-.86.002-.241.002-.483.003-.724.01-.132.003-.263.009-.395.015A9.154 9.154 0 0 0 4.348.15 5.492 5.492 0 0 0 2.85.645 5.04 5.04 0 0 0 .645 2.848c-.245.48-.4.972-.495 1.5-.093.52-.122 1.05-.136 1.576a35.2 35.2 0 0 0-.012.724C0 6.935 0 7.221 0 7.508v8.984c0 .287 0 .575.002.862.002.24.005.481.012.722.014.526.043 1.057.136 1.576.095.528.25 1.02.495 1.5a5.03 5.03 0 0 0 2.205 2.203c.48.244.97.4 1.498.495.52.093 1.05.124 1.576.138.241.007.483.009.724.01.287.002.573.002.86.002h8.984c.287 0 .573 0 .86-.002.241-.001.483-.003.724-.01a10.523 10.523 0 0 0 1.578-.138 5.322 5.322 0 0 0 1.498-.495 5.035 5.035 0 0 0 2.203-2.203c.245-.48.4-.972.495-1.5.093-.52.124-1.05.138-1.576.007-.241.009-.481.01-.722.002-.287.002-.575.002-.862V7.508c0-.287 0-.573-.002-.86a33.662 33.662 0 0 0-.01-.724 10.5 10.5 0 0 0-.138-1.576 5.328 5.328 0 0 0-.495-1.5A5.039 5.039 0 0 0 21.152.645 5.32 5.32 0 0 0 19.654.15a10.493 10.493 0 0 0-1.578-.138 34.98 34.98 0 0 0-.722-.01C17.067 0 16.779 0 16.492 0H7.508zm6.035 3.41c4.114 2.47 6.545 7.162 5.549 11.131-.024.093-.05.181-.076.272l.002.001c2.062 2.538 1.5 5.258 1.236 4.745-1.072-2.086-3.066-1.568-4.088-1.043a6.803 6.803 0 0 1-.281.158l-.02.012-.002.002c-2.115 1.123-4.957 1.205-7.812-.022a12.568 12.568 0 0 1-5.64-4.838c.649.48 1.35.902 2.097 1.252 3.019 1.414 6.051 1.311 8.197-.002C9.651 12.73 7.101 9.67 5.146 7.191a10.628 10.628 0 0 1-1.005-1.384c2.34 2.142 6.038 4.83 7.365 5.576C8.69 8.408 6.208 4.743 6.324 4.86c4.436 4.47 8.528 6.996 8.528 6.996.154.085.27.154.36.213.085-.215.16-.437.224-.668.708-2.588-.09-5.548-1.893-7.992z"/></svg>Swift</li><li>SwiftUI</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.697 3.292l-4.109 2.489 4.738 2.696v7.077l-6.365 3.538-6.258-3.538v-5.485L1.596 7.956V18l10.219 6 10.589-6V6.002l-4.707-2.71zm-1.904-.989L11.813 0 7.665 2.568l4.032 2.218 4.096-2.483z"/></svg>UIKit</li><li>Objective-C</li><li>XCTest</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/></svg>Flutter</li><li>React Native</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg>React</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg>Python</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z"/></svg>Firebase</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg>Figma</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude Code</li></ul><ul class="mq-t" aria-hidden="true"><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.508 0c-.287 0-.573 0-.86.002-.241.002-.483.003-.724.01-.132.003-.263.009-.395.015A9.154 9.154 0 0 0 4.348.15 5.492 5.492 0 0 0 2.85.645 5.04 5.04 0 0 0 .645 2.848c-.245.48-.4.972-.495 1.5-.093.52-.122 1.05-.136 1.576a35.2 35.2 0 0 0-.012.724C0 6.935 0 7.221 0 7.508v8.984c0 .287 0 .575.002.862.002.24.005.481.012.722.014.526.043 1.057.136 1.576.095.528.25 1.02.495 1.5a5.03 5.03 0 0 0 2.205 2.203c.48.244.97.4 1.498.495.52.093 1.05.124 1.576.138.241.007.483.009.724.01.287.002.573.002.86.002h8.984c.287 0 .573 0 .86-.002.241-.001.483-.003.724-.01a10.523 10.523 0 0 0 1.578-.138 5.322 5.322 0 0 0 1.498-.495 5.035 5.035 0 0 0 2.203-2.203c.245-.48.4-.972.495-1.5.093-.52.124-1.05.138-1.576.007-.241.009-.481.01-.722.002-.287.002-.575.002-.862V7.508c0-.287 0-.573-.002-.86a33.662 33.662 0 0 0-.01-.724 10.5 10.5 0 0 0-.138-1.576 5.328 5.328 0 0 0-.495-1.5A5.039 5.039 0 0 0 21.152.645 5.32 5.32 0 0 0 19.654.15a10.493 10.493 0 0 0-1.578-.138 34.98 34.98 0 0 0-.722-.01C17.067 0 16.779 0 16.492 0H7.508zm6.035 3.41c4.114 2.47 6.545 7.162 5.549 11.131-.024.093-.05.181-.076.272l.002.001c2.062 2.538 1.5 5.258 1.236 4.745-1.072-2.086-3.066-1.568-4.088-1.043a6.803 6.803 0 0 1-.281.158l-.02.012-.002.002c-2.115 1.123-4.957 1.205-7.812-.022a12.568 12.568 0 0 1-5.64-4.838c.649.48 1.35.902 2.097 1.252 3.019 1.414 6.051 1.311 8.197-.002C9.651 12.73 7.101 9.67 5.146 7.191a10.628 10.628 0 0 1-1.005-1.384c2.34 2.142 6.038 4.83 7.365 5.576C8.69 8.408 6.208 4.743 6.324 4.86c4.436 4.47 8.528 6.996 8.528 6.996.154.085.27.154.36.213.085-.215.16-.437.224-.668.708-2.588-.09-5.548-1.893-7.992z"/></svg>Swift</li><li>SwiftUI</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.697 3.292l-4.109 2.489 4.738 2.696v7.077l-6.365 3.538-6.258-3.538v-5.485L1.596 7.956V18l10.219 6 10.589-6V6.002l-4.707-2.71zm-1.904-.989L11.813 0 7.665 2.568l4.032 2.218 4.096-2.483z"/></svg>UIKit</li><li>Objective-C</li><li>XCTest</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/></svg>Flutter</li><li>React Native</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg>React</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg>Python</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z"/></svg>Firebase</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg>Figma</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude Code</li></ul></div>
 </section>
 
 <section class="feat" id="projetos" aria-labelledby="h-prj">
   <div class="wrap">
-    <p class="eyebrow rv" data-i18n="aProjT">Projeto em destaque</p>
+    <p class="eyebrow rv" data-i18n="aProjT">O mesmo cuidado em um projeto menor</p>
     <h2 id="h-prj" class="rv">Atelier Mareh</h2>
     <p class="sub rv" data-i18n="fP">Site para um estúdio de arquitetura de interiores em São Paulo. Apresenta o portfólio com a calma e o cuidado que o estúdio entrega nas obras, e leva o visitante até uma conversa.</p>
     <p class="rv"><a class="lnk" href="https://www.ateliermareh.com/" rel="noopener"><span data-i18n="fCta">Visitar o Atelier Mareh</span><span class="sr" data-i18n="newTab">(site externo)</span></a></p>
@@ -131,40 +153,10 @@ scrollTo(0,0);addEventListener("pageshow",()=>scrollTo(0,0));addEventListener("l
   </div>
 </section>
 
-<section class="nums" aria-labelledby="h-exp0">
-  <div class="wrap">
-    <h2 id="h-exp0" class="rv" data-i18n="expT">Experiência que vai para o seu projeto</h2>
-    <p class="sub rv" style="max-width:36ch;margin-top:16px" data-i18n="expP">Sete anos no Itaú Unibanco, de júnior a tech lead, construindo componentes e jornadas usados em vários apps do banco. Os números vêm desse trabalho.</p>
-    <ul class="ngrid">
-      <li class="rv fx-neon fx-tilt"><b data-count="60" data-suf="%">60%</b><span data-i18n="w1">a mais de conversão em fluxos otimizados com testes A/B</span></li>
-      <li class="rv fx-neon fx-tilt" style="--d:.08s"><b data-count="25" data-suf="%">25%</b><span data-i18n="w2">menos tempo de desenvolvimento com componentes reutilizáveis</span></li>
-      <li class="rv fx-neon fx-tilt" style="--d:.16s"><b style="font-size:clamp(34px,4vw,54px);padding-top:.2em">80–90%</b><span data-i18n="w3">de cobertura de código com testes unitários e de snapshot</span></li>
-      <li class="rv fx-neon fx-tilt" style="--d:.24s"><b data-count="8">8</b><span data-i18n="f1">anos em produção</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="exp" id="experiencia" aria-labelledby="h-exp">
-  <div class="wrap">
-    <h2 id="h-exp" class="rv" data-i18n="nav3">Experiência</h2>
-    <ol class="tl">
-      <li class="rv fx-neon fx-tilt"><time data-i18n="t0d">2026 – hoje</time><div><h3 data-i18n="t0t">Senior iOS Engineer e freelancer</h3><p class="d" data-i18n="t0p">Engenheiro iOS sênior em tempo integral, com projetos freelance em paralelo e tempo reservado para cada cliente.</p></div></li>
-      <li class="rv fx-neon fx-tilt"><time>2018 – 2026</time><div><h3 data-i18n="t1t">Tech Lead e iOS Engineer, de júnior a sênior</h3><p class="org">Itaú Unibanco</p><p class="d" data-i18n="t1p">Liderança técnica, mentoria, componentes reutilizáveis para vários apps do banco, testes A/B com Firebase e GA4, migração de Objective-C para Swift e acessibilidade seguindo a WCAG. Câmbio, cartões, empréstimos, renegociação e portabilidade de salário.</p></div></li>
-      <li class="rv fx-neon fx-tilt"><time>2018</time><div><h3>iOS Engineer</h3><p class="org">Meta IT</p><p class="d" data-i18n="t2p">Apps iOS em Swift para um grande grupo de mídia, dashboards em AngularJS e performance em apps React Native.</p></div></li>
-      <li class="rv fx-neon fx-tilt"><time>2017 – 2018</time><div><h3 data-i18n="t3t">iOS e Web Developer</h3><p class="org">Poggers</p><p class="d" data-i18n="t3p">Seis apps entregues para clientes diferentes, além de sistemas web em JavaScript e Java e um app híbrido com Ionic.</p></div></li>
-    </ol>
-    <div class="os rv fx-neon fx-tilt"><div><h3>iOS Interview Challenges</h3><p data-i18n="oP">Um guia aberto para quem está se preparando para entrevistas iOS: desafios técnicos de empresas reais, materiais de estudo, kit de entrevista e desenvolvedores para acompanhar.</p></div><a class="lnk" href="https://github.com/LiamGuedes/iOS-Interview-Challenges" rel="noopener" data-i18n="oM1">56 estrelas no GitHub</a></div>
-    <h3 class="sr" data-i18n="eduT">Formação</h3>
-    <ul class="more"><li class="rv fx-neon fx-tilt"><b data-i18n="e1">Pós-graduação em Engenharia de Software</b><span>FIA Business School, 2023</span></li><li class="rv fx-neon fx-tilt"><b data-i18n="e2">Pós-graduação em Liderança e Gestão Estratégica</b><span>FIA Business School, 2026</span></li><li class="rv fx-neon fx-tilt"><b data-i18n="e3">Inglês C1 e certificação AI Fluency</b><span>EF SET, Anthropic</span></li></ul>
-    <h3 class="sr" data-i18n="stackT">Tecnologias</h3>
-    <ul class="chips"><li>Swift</li><li>SwiftUI</li><li>UIKit</li><li>Objective-C</li><li>XCTest</li><li>Flutter</li><li>React Native</li><li>React</li><li>Python</li><li>Firebase</li><li>Figma</li><li>Claude Code</li></ul>
-  </div>
-</section>
-
 <section class="proc" id="processo" aria-labelledby="h-prc">
   <div class="wrap">
     <h2 id="h-prc" class="rv" data-i18n="prcT">Como trabalho</h2>
-    <p class="sub rv" style="max-width:34ch;margin-top:16px" data-i18n="prcP">Um processo simples, com versões que você vê e testa desde a primeira semana.</p>
+    <p class="sub rv" style="max-width:34ch;margin-top:16px" data-i18n="prcP">Se fizer sentido para você, é assim que trabalhamos: versões que você vê e testa desde a primeira semana.</p>
     <ol class="steps" id="steps">
       <li><span class="n" aria-hidden="true">1</span><h3 data-i18n="p1t">Conversa</h3><p data-i18n="p1p">Uma chamada gratuita para entender o problema, o público e o prazo.</p></li>
       <li><span class="n" aria-hidden="true">2</span><h3 data-i18n="p2t">Proposta</h3><p data-i18n="p2p">Escopo por escrito, etapas, prazo e valor fechado.</p></li>
@@ -215,6 +207,12 @@ scrollTo(0,0);addEventListener("pageshow",()=>scrollTo(0,0));addEventListener("l
 <script src="design-system/nav-island.js" defer></script>
 <script src="design-system/wa-fab.js" defer></script>
 <script src="design-system/liquid-glass.js" defer></script>
+<script src="design-system/service-content.js" defer></script>
+<script src="components/service-modal/service-modal.js" defer></script>
+<script src="design-system/apps-content.js" defer></script>
+<script src="design-system/scroll-in.js" defer></script>
+<script src="design-system/apps-modal.js" defer></script>
+<script src="design-system/service-rail.js" defer></script>
 <script src="design-system/vendor/lenis.min.js" defer></script>
 <script src="design-system/smooth-scroll.js" defer></script>
 <script src="design-system/effects.js" defer></script>
@@ -227,17 +225,8 @@ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const seg=(p,a,b)=>clamp((p-a)/(b-a));
 const ease=t=>1-(1-t)**3;
 
-/* statement: split into words that light up */
-const stmt=document.getElementById('stmt');
-function splitStmt(){
-  const words=stmt.textContent.trim().split(/\s+/);
-  stmt.innerHTML=words.map((w,i)=>`<span class="w${/^(milhões|millions|acessibilidade|accessibility)/i.test(w)?' acc':''}">${w.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</span>`).join(' ');
-}
-splitStmt();
-LG.on(()=>{splitStmt();frame()});
+LG.on(()=>frame());
 
-const story=document.getElementById('story'),scene=story.querySelector('.scene');
-const caps=[...story.querySelectorAll('.caps li')];
 const icons=[...document.querySelectorAll('#icons .ic')];
 const shot=document.getElementById('shot');
 const steps=document.getElementById('steps'),stepLis=[...steps.children];
@@ -246,22 +235,6 @@ function frame(){
   ticking=false;
   const vh=innerHeight;
   if(!reduce){
-    /* pinned story */
-    const r=story.getBoundingClientRect();
-    const p=clamp(-r.top/(r.height-vh));
-    const wide=innerWidth>700;
-    const a=ease(seg(p,.05,.4)), b=ease(seg(p,.4,.75));
-    const sx=scene.clientWidth;
-    scene.style.setProperty('--ps',(1.05-.12*a).toFixed(3));
-    scene.style.setProperty('--px',`${(wide? sx*.26 : sx*.2)*a}px`);
-    scene.style.setProperty('--wo',a.toFixed(3));
-    scene.style.setProperty('--ws',(.9+.1*a).toFixed(3));
-    scene.style.setProperty('--wx',`${-(wide? sx*.12 : sx*.06)*a}px`);
-    scene.style.setProperty('--ao',b.toFixed(3));
-    scene.style.setProperty('--ax',`${-(wide? sx*.3 : sx*.1)}px`);
-    scene.style.setProperty('--ay',`${(1-b)*40 + (wide?120:150)}px`);
-    const ci=p<.33?0:p<.72?1:2;
-    caps.forEach((c,i)=>c.classList.toggle('on',i===ci));
     /* icons rise in */
     const ir=document.getElementById('icons').getBoundingClientRect();
     icons.forEach((ic,i)=>ic.style.setProperty('--k',ease(clamp((vh-ir.top)/(vh*.45)-i*.12)).toFixed(3)));
@@ -269,11 +242,6 @@ function frame(){
     const sr=shot.getBoundingClientRect();
     shot.style.setProperty('--z',ease(clamp((vh-sr.top)/(vh*.8))).toFixed(3));
   }
-  /* statement words */
-  const s=stmt.getBoundingClientRect(),ws=stmt.querySelectorAll('.w');
-  const sp=reduce?1:clamp((vh*.8-s.top)/(s.height+vh*.35));
-  const lit=Math.round(sp*ws.length);
-  ws.forEach((w,i)=>w.classList.toggle('lit',i<lit));
   /* process line */
   const pr=steps.getBoundingClientRect();
   const pp=reduce?1:clamp((vh*.85-pr.top)/(vh*.5));
@@ -293,13 +261,6 @@ const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 document.querySelectorAll('[data-count]').forEach(b=>co.observe(b));
 
 /* gallery */
-const gal=document.getElementById('gal'),gp=document.getElementById('gp'),gn=document.getElementById('gn');
-const step=()=>gal.children[0].getBoundingClientRect().width+20;
-const upd=()=>{gp.disabled=gal.scrollLeft<4;gn.disabled=gal.scrollLeft>gal.scrollWidth-gal.clientWidth-4};
-gp.addEventListener('click',()=>gal.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'}));
-gn.addEventListener('click',()=>gal.scrollBy({left:step(),behavior:reduce?'auto':'smooth'}));
-gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();gn.click()}if(e.key==='ArrowLeft'){e.preventDefault();gp.click()}});
-gal.addEventListener('scroll',upd,{passive:true});upd();
 
 }
 </script>

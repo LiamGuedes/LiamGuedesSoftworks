@@ -121,7 +121,8 @@
     document.addEventListener('lg:theme', () => { build(); if (reduce) frame(4000); });
     if (reduce) { frame(4000); addEventListener('resize', () => { size(); frame(4000); }); return; }
     addEventListener('resize', size);
-    new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) start(); }).observe(cv);
+    /* the lower part of the canvas fades out, so stop drawing once only a sliver is left on screen */
+    new IntersectionObserver(([en]) => { visible = en.intersectionRatio > .3; if (visible) start(); }, { threshold: [0, .3, 1] }).observe(cv);
     document.addEventListener('visibilitychange', start);
     const host = cv.parentElement;
     host.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); ptr.tx = e.clientX - r.left; ptr.ty = e.clientY - r.top; if (e.pointerType === 'mouse' || e.buttons) touchWater(e.clientX, e.clientY); }, { passive: true });

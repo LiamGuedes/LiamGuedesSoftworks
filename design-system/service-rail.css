@@ -1,0 +1,30 @@
+/* =========================================================
+   Service rail (needs service-rail.js and service-content.js)
+   One card per service, running slowly across the page: icon, title, text
+   and tags. Cards use the shared .fx-neon border and .fx-tilt 3D effect
+   (effects.css); the rail only sets their size and look.
+   ========================================================= */
+.rail{padding-block:clamp(64px,8vw,104px) clamp(40px,6vw,80px)}
+.rail .head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.rail h2{max-width:14ch}
+.rail .sub{max-width:36ch;margin-top:14px}
+
+.rl{margin-top:clamp(20px,3vw,36px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;padding-block:28px 36px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rl::-webkit-scrollbar{display:none}
+.rl-track{list-style:none;margin:0;padding:0 0 0 max(20px,calc((100vw - var(--layout-max)) / 2));display:flex;align-items:stretch;width:max-content}
+
+/* the slot holds the pointer and never moves; the card inside turns */
+.rl-slot{flex:none;width:360px;padding-right:20px;display:flex}
+.rl-card{position:relative;flex:1;display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:var(--radius-xl);background:var(--color-surface);box-shadow:0 2px 12px rgb(0 0 0/.06)}
+.rl-card .ico{width:56px;height:56px;border-radius:var(--radius-md);background:var(--color-accent-soft);color:var(--color-accent-strong);display:grid;place-items:center}
+.rl-card .ico svg{width:30px;height:30px}
+.rl-card h3{font-size:24px;line-height:1.15;letter-spacing:-.03em;font-weight:700;margin:0}
+.rl-card p{color:var(--color-text-muted);margin:0}
+.rl-card .tags{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.rl-card .tags span{font-size:13px;font-weight:500;background:var(--color-surface-alt);border-radius:var(--radius-xs);padding:5px 11px;color:var(--color-text-secondary)}
+
+@media (max-width:720px){
+  .rl-slot{width:300px}
+  .rl-card{padding:24px}
+}

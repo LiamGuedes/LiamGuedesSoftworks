@@ -30,7 +30,7 @@ header.nav-island{position:fixed;inset:var(--ni-top) 0 auto;z-index:50;backgroun
 .ni-label{white-space:nowrap;display:inline-block;transition:transform .5s var(--ni-spring),opacity .2s}
 .ni-label.swap{transform:translateY(60%);opacity:0;transition:none}
 .ni-dot{width:7px;height:7px;border-radius:50%;background:var(--olive);margin-left:auto;box-shadow:0 0 0 3px rgb(var(--olive-rgb)/.18)}
-.ni-measure{position:absolute;visibility:hidden;white-space:nowrap;font:600 14px var(--font-sans);letter-spacing:-.01em;pointer-events:none}
+.ni-measure{position:fixed;top:0;left:0;visibility:hidden;white-space:nowrap;font:600 14px var(--font-sans);letter-spacing:-.01em;pointer-events:none}
 
 .nav-island.is-island .ni-shell{width:var(--ni-iw,220px);height:var(--ni-island-h);background:#000;box-shadow:0 0 0 1px rgb(255 255 255/.08),0 14px 34px -14px rgb(0 0 0/.7)}
 .nav-island.is-island .bar{opacity:0;visibility:hidden;filter:blur(4px);transition:opacity .12s,filter .12s,visibility 0s .12s}

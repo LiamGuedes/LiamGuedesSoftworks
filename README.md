@@ -52,6 +52,8 @@ design-system/
 ├── smooth-scroll.js        scroll com inércia (Lenis, em vendor/)
 ├── liquid-glass.css / .js  vidro com refração, brilho na borda e toque elástico
 ├── service-rail.css / .js   os dez serviços em cards que correm sozinhos
+├── work-steps.css / .js    etapas de "Como trabalho", uma por vez
+├── site-footer.css        rodapé em quatro colunas sobre a água do hero, em oliva
 ├── service-content.js      textos dos serviços (PT e EN)
 └── vendor/                 Lenis 1.3.31, licença MIT
 components/
@@ -92,6 +94,8 @@ O hero é um campo de alguns milhares de círculos desenhados em `<canvas>`, que
 As escolhas de performance:
 - **Sprites em vez de `arc()`.** Cada cor da paleta vira um círculo pré-renderizado num canvas fora da tela, e cada ponto é desenhado com `drawImage`, que custa bem menos que montar um caminho por ponto.
 - **Pausa quando ninguém vê.** Um `IntersectionObserver` para o loop quando o hero sai da tela, e o `visibilitychange` para quando a aba fica em segundo plano.
+- **Entrada do hero sem esperar o JavaScript.** O título e o subtítulo só se movem na entrada (sem fade), e o resto aparece com fade por animação CSS. Um fade no maior texto da tela adia o LCP até ele terminar. Com isso o LCP foi de 3,8 s para 1,3 s no mobile do Lighthouse.
+- **Qualidade adaptativa.** Se o desenho do campo de pontos passa de 7 ms por quadro em média, ele reduz a quantidade de pontos (até 1,9 vez menos). Aparelhos com 4 núcleos ou menos já começam com menos pontos. No meu teste, o hero no modo claro foi de 25 para 60 quadros por segundo.
 - **Limites:** cerca de 40 quadros por segundo e densidade de pixel limitada a 2x, para telas Retina não multiplicarem o custo à toa.
 - **As cores vêm do tema.** O script lê o token `--wave-colors`, então trocar de modo recolore as ondas sem tocar no JavaScript.
 - **Centro calmo:** a energia das ondas cai perto do título, e uma camada suave por trás mantém o texto legível.
@@ -107,6 +111,9 @@ Quis uma interface com profundidade, inspirada na sensação de material da Appl
 - **Botões de vidro:** fundo oliva translúcido com `backdrop-filter`, borda fina, um brilho de 1 px no topo e um reflexo que atravessa o botão no hover.
 - **Borda que brilha:** um `conic-gradient` com o ângulo registrado via `@property`, o que permite animar o ângulo só com CSS, sem JavaScript.
 - **3D nos cards:** a inclinação segue o ponteiro, com profundidade por `translateZ`. Só liga com mouse ou trackpad (`pointer: fine`), nunca no toque, onde atrapalharia a rolagem.
+- **Todos os cards inclinam.** Serviços, números, experiência, formação, projetos, "Como trabalho", contato e os ícones dos apps usam `fx-tilt`. Os chips da faixa de stack também. O card de "Como trabalho" fica por baixo do texto, então ele segue o ponteiro por posição (`data-fx-zone`) e o texto da etapa gira junto (`data-fx-with`). No carrossel de projetos a inclinação para enquanto você arrasta.
+- **Brilho sem corte.** Faixas que rolam na horizontal cortam tudo que passa da borda, inclusive a sombra. Por isso o carrossel e a faixa de serviços têm uma folga vertical grande, compensada por margem negativa, para o brilho esmaecer por inteiro.
+- **Tipografia.** Títulos e números grandes usam Bricolage Grotesque, e o texto usa a pilha do sistema com Inter de reserva. As duas ficam hospedadas em `fonts/` (só o subconjunto latino, que cobre o PT-BR), sem pedir nada ao Google Fonts, que bloqueava a primeira pintura. Pareei uma fonte de personalidade com uma neutra, para o título ter cara própria sem cansar na leitura. Os títulos usam `text-wrap: balance`, o que evita palavra sozinha na última linha.
 - **Scroll:** a história fixa com o iPhone e o navegador, as palavras que acendem e a contagem dos números são variáveis CSS atualizadas dentro de um único `requestAnimationFrame` por rolagem.
 
 Todos os efeitos ficam estáticos com `prefers-reduced-motion`.
@@ -135,7 +142,7 @@ A página conta uma história em ordem, e cada seção termina preparando a pró
 3. **Apps em que trabalhei**: para quem eu já fiz, com milhões de usuários.
 4. **Experiência**: os números e a trajetória por trás desses apps.
 5. **Projeto em destaque**: o mesmo cuidado, num projeto menor.
-6. **Como trabalho**: como seria trabalhar comigo.
+6. **Como trabalho**: uma alternância entre Consultor e Colaborador, com as etapas passando uma por uma.
 7. **Contato**: o convite para conversar.
 
 Os links da navbar seguem essa ordem. Não existe mais uma seção separada só com uma frase nem uma galeria que repete os serviços.
@@ -171,4 +178,6 @@ Os ícones de Itaú, iti, Itaú Empresas, Domino's e Porto aparecem porque traba
 
 ## Formação e tecnologias
 
-A seção `#formacao` lista Fatec, FIA, EBAC e o certificado de inglês C1 da EF. Logo abaixo, a faixa de tecnologias passa continuamente (`.stackband`, CSS puro; pausa com o mouse e fica estática com movimento reduzido). O botão do WhatsApp fica fixo no canto inferior direito (`.wa-fab.lq` precisa de `position:fixed`, porque o `.lq` do liquid-glass define `relative`).
+A seção `#formacao` lista Fatec, FIA (duas pós, cada uma em um card), EBAC e o certificado de inglês da EF (B2, conforme o certificado). Logo abaixo, a faixa de tecnologias passa continuamente (`.stackband`, CSS puro; pausa com o mouse e fica estática com movimento reduzido). O botão do WhatsApp fica fixo no canto inferior direito (`.wa-fab.lq` precisa de `position:fixed`, porque o `.lq` do liquid-glass define `relative`).
+
+A seção de projetos agora é um carrossel (ver `design-system/README.md`). A navbar ganhou o item "Formação".

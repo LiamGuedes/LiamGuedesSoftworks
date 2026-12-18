@@ -1,0 +1,68 @@
+/* LiamGuedes Design System · Work steps
+   A timeline that plays one step at a time, for each way of working.
+   Left: the steps and a line that fills with time. Right: the details of the current step.
+   All details share one grid cell, and so do the panels, so nothing on the page
+   jumps when the step or the panel changes. Needs work-steps.js; without
+   JavaScript every step is listed in full.
+   Markup: .ws > .seg[role=tablist] + .ws-panels > .ws-panel > .ws-stage > ol.ws-steps > li */
+.ws{margin-top:var(--space-6)}
+.ws-intro{max-width:56ch;margin-top:var(--space-5);color:var(--color-text-muted)}
+.ws-stage{margin-top:var(--space-6)}
+.ws .seg,.ws-card{display:none}
+.ws-tab{display:flex;align-items:center;gap:var(--space-4);width:100%;padding:0;border:0;background:none;font:600 var(--text-lg)/1.3 var(--font-sans);letter-spacing:-.02em;text-align:left;color:var(--color-text)}
+.ws-n{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--color-bg);border:2px solid var(--color-border);font-size:var(--text-md)}
+.ws-detail{padding:var(--space-3) 0 var(--space-6) 56px}
+.ws-detail h3{display:none}
+.ws-detail>p{color:var(--color-text-secondary);max-width:46ch}
+.ws-list{display:grid;gap:var(--space-3);margin-top:var(--space-5)}
+.ws-list li{position:relative;padding-left:22px;color:var(--color-text-muted)}
+.ws-list li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--color-accent)}
+.ws-list b{font-weight:600;color:var(--color-text)}
+
+/* ---------- With JavaScript ---------- */
+.js .ws .seg{display:inline-grid}
+.js .ws-panels{display:grid}
+.js .ws-panel{grid-area:1/1;display:flex;flex-direction:column;visibility:hidden;opacity:0;transform:translateX(calc(var(--side,1) * 20px));transition:opacity var(--duration-base) var(--ease-out),transform .6s var(--ease-out),visibility 0s var(--duration-base)}
+.js .ws-panel.is-on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.js .ws-stage{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);grid-template-rows:repeat(var(--n),minmax(64px,1fr));column-gap:clamp(24px,5vw,64px)}
+.js .ws-steps,.js .ws-steps>li{display:contents}
+
+.js .ws-tab{position:relative;grid-column:1;grid-row:var(--i);min-height:var(--touch-target);cursor:pointer;color:var(--color-text-muted);transition:color var(--duration-base)}
+.js .ws-tab:hover,.js .is-on>.ws-tab{color:var(--color-text)}
+.js .ws-n{position:relative;z-index:1;transition:background var(--duration-base),border-color var(--duration-base),color var(--duration-base),box-shadow var(--duration-base)}
+.js .ws-tab:hover .ws-n{border-color:var(--color-accent)}
+.js .is-done .ws-n{border-color:var(--color-accent);color:var(--color-accent-strong)}
+.js .is-on>.ws-tab .ws-n{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent);box-shadow:0 0 0 4px rgb(var(--glow-rgb)/.15),0 0 24px -4px var(--glow-a)}
+.js .ws-steps>li:not(:last-child)>.ws-tab::before,.js .ws-steps>li:not(:last-child)>.ws-tab::after{content:"";position:absolute;left:19px;top:calc(50% + 20px);width:2px;height:calc(100% - 40px);background:var(--color-border)}
+.js .ws-steps>li:not(:last-child)>.ws-tab::after{background:var(--color-accent);transform:scaleY(var(--f,0));transform-origin:50% 0}
+.js .ws-steps>li:not(.is-on)>.ws-tab::after{transition:transform var(--duration-base) var(--ease-out)}
+
+.js .ws-card{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4);grid-column:2;grid-row:1/-1;padding:clamp(20px,3vw,36px);border-radius:var(--radius-lg);background:linear-gradient(180deg,rgb(255 255 255/.045),rgb(255 255 255/.015));box-shadow:0 0 0 1px var(--glass-border)}
+:root[data-mode="light"] .ws-card{background:var(--color-surface)}
+.ws-count{min-height:48px;display:flex;align-items:center;font-size:var(--text-sm);color:var(--color-text-muted);font-variant-numeric:tabular-nums}
+.ws-ctl{display:flex;gap:var(--space-2);position:relative;z-index:2}
+.ws-ctl .i-pause,.is-playing .ws-ctl .i-play{display:none}
+.is-playing .ws-ctl .i-pause{display:block}
+
+.js .ws-detail{grid-column:2;grid-row:1/-1;z-index:1;padding:clamp(20px,3vw,36px);padding-bottom:calc(clamp(20px,3vw,36px) + 48px + var(--space-5));visibility:hidden}
+.js .ws-detail h3{display:block;margin:0;font-size:var(--text-xl);line-height:1.15;letter-spacing:-.03em;font-weight:700}
+.js .ws-detail>p{margin-top:var(--space-3)}
+/* each line leaves quickly and arrives in turn */
+.js .ws-detail>h3,.js .ws-detail>p,.js .ws-list>li{opacity:0;transform:translateY(calc(var(--dir,1) * 20px));transition:opacity var(--duration-fast),transform 0s var(--duration-fast)}
+.js .ws-detail{transition:visibility 0s var(--duration-fast),transform .5s var(--ease-out)}
+.js .is-on>.ws-detail{visibility:visible;transition-delay:0s}
+/* the text turns with the card under it (effects.js sets --fx-rx/--fx-ry on both) */
+.js .ws-detail.is-active{transform:perspective(1000px) rotateX(var(--fx-rx,0deg)) rotateY(var(--fx-ry,0deg));transition:visibility 0s,transform .08s linear}
+.js .is-on>.ws-detail>h3,.js .is-on>.ws-detail>p,.js .is-on>.ws-detail .ws-list>li{opacity:1;transform:none;transition:opacity .6s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(.16s + var(--k,0) * .09s)}
+.ws-detail>p{--k:1}.ws-list>li:nth-child(1){--k:2.5}.ws-list>li:nth-child(2){--k:4}.ws-list>li:nth-child(3){--k:5.5}.ws-list>li:nth-child(4){--k:7}
+
+/* Phones: numbers in a row on top, details below */
+@media(max-width:760px){
+  .js .ws-stage{grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:auto 1fr;gap:var(--space-5) 0}
+  .js .ws-tab{grid-column:var(--i);grid-row:1;justify-content:center}
+  .js .ws-tab .ws-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .js .ws-steps>li:not(:last-child)>.ws-tab::before,.js .ws-steps>li:not(:last-child)>.ws-tab::after{left:calc(50% + 20px);top:calc(50% - 1px);width:calc(100% - 40px);height:2px}
+  .js .ws-steps>li:not(:last-child)>.ws-tab::after{transform:scaleX(var(--f,0));transform-origin:0 50%}
+  .js .ws-card,.js .ws-detail{grid-column:1/-1;grid-row:2}
+}
+@media(prefers-reduced-motion:reduce){.ws-play{display:none!important}.js .ws-panel,.js .ws-detail>*,.js .ws-list>li{transform:none!important}}

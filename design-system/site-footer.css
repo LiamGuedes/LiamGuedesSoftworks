@@ -1,0 +1,59 @@
+/* =========================================================
+   LiamGuedes Design System · Site footer
+   Four columns (brand, quick links, contact, social) and the
+   signature, over the hero's water drawn only in olive.
+   The dots come from pixel-waves.js: <canvas class="fx-waves" data-fit>.
+   ========================================================= */
+.ft{--veil-rgb:31 34 40;
+  --wave-colors:#5a6230,#7a843c,#98a24c,#a4ad5e,#bcc66a,#d6de8e;
+  position:relative;isolation:isolate;overflow:clip;border-top:0;font-size:16px;line-height:1.5;color:var(--color-text-secondary);
+  padding-block:clamp(150px,15vw,210px) 28px}
+:root[data-mode="light"] .ft{--veil-rgb:231 232 234;--wave-colors:#bac272,#a4ad5e,#8c963f,#6f7a30,#535c22}
+.ft .wrap{display:block}
+
+/* Water: fades in from the contact section and runs to the end of the page. */
+.ft .fx-waves{-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%);mask-image:linear-gradient(180deg,transparent,#000 18%)}
+
+/* Calm water behind the text: each block carries its own patch with soft edges, so it follows the content at any width */
+.ft-cols,.ft-sign p{position:relative}
+.ft-cols::before,.ft-sign p::before{content:"";position:absolute;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgb(var(--veil-rgb)/.92) var(--calm-x) calc(100% - var(--calm-x)),transparent);
+  -webkit-mask:linear-gradient(transparent,#000 var(--calm-y) calc(100% - var(--calm-y)),transparent);mask:linear-gradient(transparent,#000 var(--calm-y) calc(100% - var(--calm-y)),transparent)}
+.ft-cols::before{--calm-x:90px;--calm-y:56px;inset:-64px -60px}
+.ft-sign p::before{--calm-x:60px;--calm-y:30px;inset:-34px -70px}
+
+.ft .ft-cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr) minmax(0,1.35fr) minmax(0,.8fr);gap:var(--space-7) 40px;align-items:start}
+.ft a{color:inherit}
+.ft a:hover{color:var(--color-text);text-decoration:none}
+
+/* Brand */
+.ft-brand a{display:inline-flex;align-items:center;gap:14px;color:var(--color-text);font-size:26px;font-weight:var(--weight-semibold);letter-spacing:-.03em;line-height:1}
+.ft-brand .logo-mark{width:52px;height:52px}
+.ft-brand p{margin-top:var(--space-4);max-width:24ch;text-wrap:balance}
+
+/* Link columns. Resets the page navigation styles that target bare nav elements. */
+.ft-h{font-size:var(--text-md);line-height:1.5;letter-spacing:var(--tracking-body);font-weight:var(--weight-semibold);color:var(--color-text);margin-bottom:var(--space-3)}
+.ft nav{display:block;margin:0}
+.ft nav ul{display:block}
+.ft nav a,.ft-list a{display:flex;align-items:center;gap:var(--space-3);min-height:38px;padding:0;font-size:16px;color:var(--color-text-secondary);transition:color var(--duration-fast)}
+.ft nav a:hover,.ft-list a:hover{color:var(--color-accent-strong)}
+.ft-list svg{flex:none;width:20px;height:20px;color:var(--color-accent-strong)}
+.ft-social a{min-height:var(--touch-target);margin-bottom:var(--space-2)}
+.ft-social .ft-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--btn-bg);box-shadow:inset 0 0 0 1px var(--btn-border);transition:background var(--duration-fast)}
+.ft-social a:hover .ft-ico{background:var(--btn-bg-hover)}
+.ft-social svg{color:var(--btn-text)}
+@media (pointer:coarse){.ft nav a,.ft-list a{min-height:var(--touch-target)}}
+
+/* Signature */
+.ft-sign p{display:inline-block}
+.ft .ft-sign{margin-top:clamp(64px,8vw,112px);font-size:var(--text-sm);text-align:center;text-wrap:balance}
+
+@media (max-width:960px){.ft .ft-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){
+  .ft{padding-top:130px}
+  .ft .ft-cols{grid-template-columns:minmax(0,1fr);gap:var(--space-7)}
+  .ft-cols::before,.ft-sign p::before{--calm-x:0px}
+  .ft .ft-sign{margin-top:130px;text-align:left}
+}
+/* On wide screens the WhatsApp button floats beside the column, so no extra room is needed under it */
+@media (min-width:1260px){body:has(.wa-fab) .ft{padding-bottom:36px}}

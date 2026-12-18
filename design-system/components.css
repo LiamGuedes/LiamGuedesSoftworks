@@ -51,9 +51,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 /* Motion: reveal on scroll (.rv) and hero intro (.h-in). Respects prefers-reduced-motion. */
 .js .rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.25,.8,.25,1),transform 1s cubic-bezier(.25,.8,.25,1);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
-.h-in>*{opacity:0;transform:translateY(16px);transition:opacity 1.1s var(--ease-out),transform 1.1s var(--ease-out)}
-.ready .h-in>*{opacity:1;transform:none}
-.h-in>*:nth-child(2){transition-delay:.1s}.h-in>*:nth-child(3){transition-delay:.2s}.h-in>*:nth-child(4){transition-delay:.3s}
+/* A CSS animation, not a class set by script, so the hero paints on the first frame without waiting for JavaScript (better LCP) */
+@keyframes h-rise{from{opacity:0;transform:translateY(16px)}}
+/* the headline and the subtitle only move: a fade would postpone the largest paint (LCP) until it ends */
+@keyframes h-move{from{transform:translateY(16px)}}
+.h-in>*{animation:h-rise .8s var(--ease-out) backwards}
+.h-in>h1,.h-in>.sub{animation-name:h-move}
+.h-in>*:nth-child(2){animation-delay:.06s}.h-in>*:nth-child(3){animation-delay:.12s}.h-in>*:nth-child(4){animation-delay:.18s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.js .rv,.h-in>*{opacity:1;transform:none}}
 
 /* Mode button: sun and moon icons that swap with a turn. Lives in .tools next to the language switch. */
@@ -78,3 +82,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 /* Buttons are capsules, Apple style. Cards and surfaces keep the small radius scale. */
 .ways button,.lang,.lang button{border-radius:var(--radius-button)}
+
+/* Segmented toggle (.seg): picks one of two or more views. A glass capsule when
+   combined with .lq; olive marks only the selected side. --at is the selected index. */
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;position:relative;padding:var(--space-1);border-radius:var(--radius-button);background-color:var(--color-control);max-width:100%}
+.seg-thumb{position:absolute;top:var(--space-1);bottom:var(--space-1);left:var(--space-1);width:calc((100% - 2 * var(--space-1)) / var(--seg-n,2));border-radius:inherit;background:var(--btn-bg);box-shadow:inset 0 0 0 1px var(--btn-border),inset 0 1px 0 var(--btn-highlight);transform:translateX(calc(var(--at,0) * 100%));transition:transform .6s var(--lq-spring,var(--ease-out))}
+.seg button{position:relative;z-index:1;min-height:var(--touch-target);padding:0 var(--space-5);border:0;border-radius:inherit;background:none;font:500 var(--text-md) var(--font-sans);color:var(--color-text-secondary);cursor:pointer;transition:color var(--duration-fast)}
+.seg button:hover{color:var(--color-text)}
+.seg button:is([aria-selected=true],[aria-pressed=true]){color:var(--btn-text)}

@@ -1,6 +1,8 @@
 /* LiamGuedes Design System · Pixel waves
    Draws a field of round dots that bends into flowing waves on any <canvas class="fx-waves">.
-   Colors come from the theme's --wave-colors token. The pointer pushes the dots aside.
+   Colors come from the --wave-colors token, read on the canvas, so any container can recolour its own water.
+   data-fit on the canvas fits the waves to a wide, short box (the footer), leaves the middle calm and draws
+   bigger, brighter dots, because there the water is the whole picture. The pointer pushes the dots aside.
    Clicks drop a stone in the water: a ripple spreads from the click point
    (also on demand: document.dispatchEvent(new CustomEvent('lg:ripple',{detail:{x,y}})) with client coords).
    Reduced motion: one still frame, no ripples. Pauses when off screen or when the tab is hidden. */
@@ -11,12 +13,12 @@
   const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
 
   document.querySelectorAll('canvas.fx-waves').forEach(cv => {
-    const ctx = cv.getContext('2d');
+    const ctx = cv.getContext('2d'), fit = 'fit' in cv.dataset;
     /* palette and one sprite per stop: drawing images is much cheaper than arc().
        Rebuilt on the "lg:theme" event so a theme switch recolours the waves. */
     let pal = [], sprites = [], blend = 'lighter';
     const build = () => {
-      const cs = getComputedStyle(document.documentElement);
+      const cs = getComputedStyle(cv);
       blend = cs.getPropertyValue('--wave-blend').trim() || 'lighter';
       const v = cs.getPropertyValue('--wave-colors');
       pal = (v.trim() || '#2a35ff,#5a6bff,#a66cff,#ff7a6b,#ffffff').split(',').map(hex);
@@ -27,7 +29,7 @@
       });
     };
     build();
-    let w = 0, h = 0, dpr = 1, gap = 14, visible = true, raf = 0;
+    let w = 0, h = 0, dpr = 1, gap = 14, visible = true, raf = 0, q = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 ? 1.3 : 1, acc = 0, cnt = 0; // q: quality divider, raised if frames run slow
     const ptr = { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4 };
     const ripples = []; // {x, y, t0}
 
@@ -41,15 +43,15 @@
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       /* denser field, capped at about 11k dots so it holds 60 fps */
-      gap = Math.max(w < 600 ? 8.5 : 10.5, Math.sqrt(w * h / 11000));
+      gap = Math.max(w < 600 ? 8.5 : 10.5, Math.sqrt(w * h / 11000)) * q;
       cols = Math.ceil((w + 2 * gap) / gap); rows = Math.ceil((h + 2 * gap) / gap); N = cols * rows;
       colX = new Float32Array(cols); rowY = new Float32Array(rows); colW = new Float32Array(cols); rowW = new Float32Array(rows);
       for (let i = 0; i < cols; i++) colX[i] = -gap + i * gap;
       for (let j = 0; j < rows; j++) rowY[j] = -gap + j * gap;
       G = new Float32Array(N * 6); // a, ring, sin a, cos a, a*2-d*7, a*3-d*9
-      const cx = w * .5, cy = h * .47, R = Math.max(w, h) * .55;
+      const cx = w * .5, cy = h * .47, R = Math.max(w, h) * .55, RY = fit ? h * .56 : R * .62;
       for (let j = 0, n = 0; j < rows; j++) for (let i = 0; i < cols; i++, n += 6) {
-        const dx = (colX[i] - cx) / R, dy = (rowY[j] - cy) / (R * .62);
+        const dx = (colX[i] - cx) / R, dy = (rowY[j] - cy) / RY;
         const d = Math.hypot(dx, dy), an = Math.atan2(dy, dx);
         G[n] = an;
         G[n + 1] = Math.exp(-((d - .85) ** 2) / .12) * Math.min(1, Math.max(0, (d - .5) / .3));
@@ -106,15 +108,21 @@
           const hot = (c1 > 0 ? c1 ** 6 : 0) + (c2 > 0 ? c2 ** 6 * .6 : 0);
           const k = Math.min(1, .1 + arm * .45 + hot * .45 + (e > .7 ? .35 : 0));
           /* calm base: dots stay dim so the ripple reads as light moving across water */
-          ctx.globalAlpha = Math.min(.85, .1 + e * .5);
-          const rad = .6 + Math.min(e, 1.2) * 1.9;
+          ctx.globalAlpha = fit ? Math.min(1, .16 + e * 1.05) : Math.min(.85, .1 + e * .5);
+          const rad = fit ? .7 + Math.min(e, 1.2) * 2.9 : .6 + Math.min(e, 1.2) * 1.9;
           ctx.drawImage(sprites[(k * last + .5) | 0], px - rad, py - rad, rad * 2, rad * 2);
         }
       }
     };
 
     let last = 0;
-    const loop = time => { if (time - last > 15) { frame(time); last = time; } raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0; };
+    const loop = time => {
+      if (time - last > 15) {
+        const t0 = performance.now(); frame(time); last = time;
+        /* slow device: after 24 frames, if drawing costs more than 7 ms on average, use fewer dots (up to 1.9x) */
+        acc += performance.now() - t0;
+        if (++cnt === 24) { if (acc / cnt > 7 && q < 1.9) { q *= 1.3; size(); } acc = 0; cnt = 0; }
+      } raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0; };
     const start = () => { if (!raf && !reduce) raf = requestAnimationFrame(loop); };
 
     size();
@@ -122,7 +130,7 @@
     if (reduce) { frame(4000); addEventListener('resize', () => { size(); frame(4000); }); return; }
     addEventListener('resize', size);
     /* the lower part of the canvas fades out, so stop drawing once only a sliver is left on screen */
-    new IntersectionObserver(([en]) => { visible = en.intersectionRatio > .3; if (visible) start(); }, { threshold: [0, .3, 1] }).observe(cv);
+    new IntersectionObserver(([en]) => { visible = en.intersectionRatio > (fit ? .02 : .3); if (visible) start(); }, { threshold: [0, .02, .3, 1] }).observe(cv);
     document.addEventListener('visibilitychange', start);
     const host = cv.parentElement;
     host.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); ptr.tx = e.clientX - r.left; ptr.ty = e.clientY - r.top; if (e.pointerType === 'mouse' || e.buttons) touchWater(e.clientX, e.clientY); }, { passive: true });

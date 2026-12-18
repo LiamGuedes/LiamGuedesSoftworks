@@ -9,7 +9,7 @@
 .rail h2{max-width:14ch}
 .rail .sub{max-width:36ch;margin-top:14px}
 
-.rl{margin-top:clamp(20px,3vw,36px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;padding-block:28px 36px;
+.rl{margin-block:calc(clamp(20px,3vw,36px) - 56px) -64px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;padding-block:84px 100px;/* room for the glow to fade out inside the scroller instead of being cut */
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .rl::-webkit-scrollbar{display:none}
 .rl-track{list-style:none;margin:0;padding:0 0 0 max(20px,calc((100vw - var(--layout-max)) / 2));display:flex;align-items:stretch;width:max-content}

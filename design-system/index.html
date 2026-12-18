@@ -117,6 +117,8 @@
     <div class="demo inv"><div><p class="eyebrow">Projeto em destaque</p><h2>Atelier Mareh</h2></div></div>
     <h3>Seletor de idioma (.lang) e controles de carrossel (.nav2)</h3>
     <div class="demo"><div class="lang" role="group" aria-label="Idioma"><button type="button" aria-pressed="true">PT</button><button type="button" aria-pressed="false">EN</button></div><div class="nav2"><button type="button" aria-label="Anterior">‹</button><button type="button" aria-label="Próximo">›</button></div></div>
+    <h3>Alternância (.seg)</h3>
+    <div class="demo"><div class="seg" role="group" aria-label="Exemplo de alternância"><span class="seg-thumb" aria-hidden="true"></span><button type="button" aria-pressed="true">Consultor</button><button type="button" aria-pressed="false">Colaborador</button></div></div>
     <h3>Tag (.tag)</h3>
     <div class="demo"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">WCAG</span></div>
     <h3>Cabeçalho (header .bar)</h3>
@@ -138,6 +140,7 @@ document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>
   document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
   swatches();
 }));
+document.querySelectorAll('.seg').forEach(s=>{const b=[...s.querySelectorAll('button')];b.forEach((x,i)=>x.addEventListener('click',()=>{s.style.setProperty('--at',i);b.forEach(y=>y.setAttribute('aria-pressed',String(y===x)))}))});
 const sp=[1,2,3,4,5,6,7,8];
 document.getElementById('sp').innerHTML=sp.map(n=>`<li><code>--space-${n}</code><span class="bar" style="width:var(--space-${n})"></span></li>`).join('');
 addEventListener('load',swatches);swatches();

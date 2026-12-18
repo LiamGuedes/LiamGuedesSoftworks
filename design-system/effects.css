@@ -27,8 +27,8 @@
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
   opacity:.7;transition:opacity .4s}
 /* the light only travels while the card is hovered or focused, so a page full of cards stays cheap to scroll */
-.fx-neon:hover::before,.fx-neon:focus-within::before{opacity:1;animation:fx-spin 2.6s linear infinite}
-.fx-neon:hover{box-shadow:0 0 0 1px rgb(var(--glow-rgb)/.35),0 0 40px -6px var(--glow-soft),0 24px 60px -30px rgb(var(--glow-rgb)/.5)!important}
+.fx-neon:hover::before,.fx-neon:focus-within::before,.fx-neon.is-active::before{opacity:1;animation:fx-spin 2.6s linear infinite}
+.fx-neon:hover,.fx-neon.is-active{box-shadow:0 0 0 1px rgb(var(--glow-rgb)/.35),0 0 40px -6px var(--glow-soft),0 24px 60px -30px rgb(var(--glow-rgb)/.5)!important}
 @keyframes fx-spin{to{--fx-ang:360deg}}
 
 /* 3D tilt with depth and a pointer spotlight (needs effects.js) */

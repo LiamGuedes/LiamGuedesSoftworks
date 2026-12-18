@@ -16,6 +16,7 @@ O site consome tudo daqui. Abra `index.html` nesta pasta para ver a documentaç�
 <link rel="stylesheet" href="design-system/wa-fab.css">
 <link rel="stylesheet" href="design-system/liquid-glass.css">
 <link rel="stylesheet" href="design-system/service-rail.css">
+<link rel="stylesheet" href="design-system/work-steps.css">
 <link rel="stylesheet" href="design-system/vendor/lenis.css">
 <script src="design-system/effects.js" defer></script>
 <script src="design-system/pixel-waves.js" defer></script>
@@ -24,6 +25,7 @@ O site consome tudo daqui. Abra `index.html` nesta pasta para ver a documentaç�
 <script src="design-system/liquid-glass.js" defer></script>
 <script src="design-system/service-content.js" defer></script>
 <script src="design-system/service-rail.js" defer></script>
+<script src="design-system/work-steps.js" defer></script>
 <script src="design-system/vendor/lenis.min.js" defer></script>
 <script src="design-system/smooth-scroll.js" defer></script>
 ```
@@ -37,7 +39,7 @@ O site consome tudo daqui. Abra `index.html` nesta pasta para ver a documentaç�
 
 ## Fundações (`foundations.css`)
 
-- **Tipografia:** `--font-sans`, `--text-xs` a `--text-xl`, `--text-display-sm`, `--text-display-lg`, pesos, entrelinha e tracking.
+- **Tipografia:** `--font-sans`, `--font-display` (Bricolage Grotesque, em `fonts/`), `--text-xs` a `--text-xl`, `--text-display-sm`, `--text-display-lg`, pesos, entrelinha e tracking.
 - **Espaço:** `--space-1` (4px) a `--space-8` (64px), além de `--space-section`.
 - **Raios:** `--radius-xs` (4px), `--radius-sm` (6px), `--radius-md` (8px), `--radius-lg` (12px), `--radius-xl` (14px) e `--radius-control` (8px, botões e controles).
 - **Sombras:** `--shadow-1`, `--shadow-2`, `--shadow-3` e `--shadow-float`.
@@ -65,7 +67,7 @@ Cada tema define só tokens de cor semânticos. Por isso dá para trocar a palet
 
 - `.fx-btn`: botão de vidro oliva com brilho e reflexo no hover.
 - `.fx-neon`: luz que corre pela borda dos cards.
-- `.fx-tilt` (com `effects.js`): inclinação 3D seguindo o mouse.
+- `.fx-tilt` (com `effects.js`): inclinação 3D seguindo o mouse. Com `data-fx-zone`, o card segue o ponteiro por posição, para cards que ficam por baixo de outro conteúdo. `.is-active` acende a borda como o hover.
 - `.fx-glass`, `.fx-glow-text`, `.fx-ambient`: vidro, título em degradê e brilho de fundo.
 - `canvas.fx-waves` (com `pixel-waves.js`): ondas de círculos; as cores vêm do token `--wave-colors`.
 
@@ -82,6 +84,7 @@ Todos os pares de texto e fundo passam no WCAG AA (contraste de 4,5:1 ou mais).
 | `.ctas` | Grupo de ações |
 | `header .bar`, `.logo`, `nav`, `.tools` | Cabeçalho |
 | `.lang` | Seletor de idioma (`aria-pressed`) |
+| `.seg` + `.seg-thumb` | Alternância entre visões (`aria-selected` ou `aria-pressed`; `--at` é o índice, `--seg-n` a quantidade) |
 | `.nav2` | Controles anterior e próximo de carrossel |
 | `.tag` | Etiqueta |
 | `footer` | Rodapé |
@@ -169,3 +172,21 @@ O liquid glass agora é transparente, no estilo da Apple, com brilho nas bordas.
 - `design-system/scroll-in.js`: elementos com `[data-slide]` entram da esquerda aos poucos, conforme a rolagem (usa a propriedade `translate`, então não briga com a inclinação 3D). Usado nos cards da Experiência.
 - As modais dos apps mostram resumo, os fluxos como tags, os números e a bandeira do país (`apps-content.js`, campo `c`).
 - A faixa de tecnologias usa ícones SVG inline (cor do tema, via `fill`). Faltam ícones para SwiftUI, Objective-C, XCTest e React Native.
+
+## Carrossel de projetos (`#projetos`)
+
+`design-system/projects-carousel.js` + estilos `.pj-*` em `css/site.css`. É uma trilha com `scroll-snap` nativo (toque, trackpad e teclado) com arrastar com o mouse, botões, pontos e setas do teclado. Cada slide cresce e clareia conforme chega à frente (`--a`) e se desloca um pouco (`--o`). No primeiro slide, a moldura de navegador alterna prints reais do Atelier Mareh (`img/mareh-*.webp`). O segundo slide é "Em breve / O seu projeto" e leva ao contato. Para adicionar um projeto, copie um `li.pj-slide`, e acrescente um `.pj-dot` e o texto em `i18n.js`. Com movimento reduzido, não há escala, paralaxe nem troca automática de prints. As cores usam os tokens do tema, então funcionam no modo claro e no escuro.
+
+## Como trabalho (`work-steps.css` / `.js`)
+
+O `.seg` alterna entre Consultor e Colaborador, e cada lado tem a sua linha do tempo. As etapas passam uma por uma: a linha depois da etapa atual é o relógio (6 s), e quando ela enche a próxima etapa abre. Só roda com a seção na tela, espera enquanto o mouse está sobre as etapas ou os detalhes e para na última. Escolher uma etapa, ou usar anterior e próximo, pausa. O botão de reproduzir continua.
+
+Todos os detalhes ocupam a mesma célula do grid, então a página não pula quando a etapa muda. No celular, os números ficam em linha e os detalhes embaixo. Com movimento reduzido, nada roda sozinho. Sem JavaScript, todas as etapas aparecem em lista.
+
+Os textos em português ficam em `index.html` e os em inglês em `i18n.js`: `p1` a `p7` para Consultor e `k1` a `k6` para Colaborador (`t` título, `p` texto, `c` e `d` os detalhes). Ao adicionar uma etapa, atualize `--i` no `li` e `--n` no `.ws-stage`.
+
+## Rodapé do site (`site-footer.css`)
+
+O `.ft` tem quatro colunas (marca, links rápidos, contato e redes sociais) e a assinatura, sobre a mesma água do hero, só em oliva. Quem desenha é o `pixel-waves.js`: o atributo `data-fit` no canvas ajusta as ondas a uma caixa larga e baixa e deixa o meio calmo para o texto. As cores saem de `--wave-colors`, redefinido no próprio `.ft` para o modo escuro e o claro. O mouse e o clique mexem na água, como no hero.
+
+Os textos em português ficam em `index.html` e os em inglês em `i18n.js` (chaves `ft…` e `foot`).

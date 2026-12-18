@@ -3,7 +3,7 @@
    Per service: t (title), p (description), tags. */
 (function () {
 window.LGServices = {
-  keys: ['ios', 'ipad', 'mac', 'watch', 'web', 'sys', 'sheet', 'auto', 'ai', 'mentor'],
+  keys: ['ios', 'ipad', 'mac', 'watch', 'web', 'sys', 'sheet', 'auto', 'mentor'],
   text: {
     pt: {
       ios: { t: 'Apps para iPhone', p: 'Nativos em Swift e SwiftUI, prontos para a App Store.',
@@ -22,8 +22,6 @@ window.LGServices = {
         tags: ['Excel', 'Google Sheets', 'Apps Script'] },
       auto: { t: 'Automação com IA', p: 'Tarefas repetitivas rodando sem ninguém digitar.',
         tags: ['Claude', 'Python', 'APIs'] },
-      ai: { t: 'Conteúdo com IA', p: 'Textos e posts com a sua voz, sempre revisados por uma pessoa.',
-        tags: ['Claude', 'Textos', 'Redes sociais'] },
       mentor: { t: 'Consultoria e mentoria', p: 'Revisão de código, acessibilidade e apoio para o seu time crescer.',
         tags: ['WCAG', 'VoiceOver', 'XCTest'] }
     },
@@ -44,8 +42,6 @@ window.LGServices = {
         tags: ['Excel', 'Google Sheets', 'Apps Script'] },
       auto: { t: 'AI automation', p: 'Repetitive tasks that run without anyone typing.',
         tags: ['Claude', 'Python', 'APIs'] },
-      ai: { t: 'AI content', p: 'Copy and posts in your voice, always reviewed by a person.',
-        tags: ['Claude', 'Copy', 'Social media'] },
       mentor: { t: 'Consulting and mentoring', p: 'Code review, accessibility and support for your team to grow.',
         tags: ['WCAG', 'VoiceOver', 'XCTest'] }
     }

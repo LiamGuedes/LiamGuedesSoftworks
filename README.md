@@ -1,6 +1,6 @@
 # LiamGuedes · liamguedes.com
 
-> Sou Willian Cunha, engenheiro iOS sênior com oito anos de produção em apps usados por milhões de pessoas. Este repositório é o meu site de portfólio e de serviços freelance, e também uma amostra de como eu trabalho: decisões pequenas, bem justificadas, e nada que o produto não precise.
+> Sou Willian Cunha, engenheiro iOS sênior com nove anos de produção em apps usados por milhões de pessoas. Este repositório é o meu site de portfólio e de serviços freelance, e também uma amostra de como eu trabalho: decisões pequenas, bem justificadas, e nada que o produto não precise.
 
 **Português e inglês · uma página · HTML, CSS e JavaScript puros · zero dependências de build**
 
@@ -51,7 +51,7 @@ design-system/
 ├── wa-fab.css / .js        botão flutuante do WhatsApp
 ├── smooth-scroll.js        scroll com inércia (Lenis, em vendor/)
 ├── liquid-glass.css / .js  vidro com refração, brilho na borda e toque elástico
-├── service-rail.css / .js   os dez serviços em cards que correm sozinhos
+├── service-rail.css / .js   os nove serviços em cards que correm sozinhos
 ├── work-steps.css / .js    etapas de "Como trabalho", uma por vez
 ├── site-footer.css        rodapé em quatro colunas sobre a água do hero, em oliva
 ├── service-content.js      textos dos serviços (PT e EN)
@@ -141,7 +141,7 @@ A página conta uma história em ordem, e cada seção termina preparando a pró
 2. **Serviços**: o que eu faço, em cards que correm devagar e param ao passar o mouse.
 3. **Apps em que trabalhei**: para quem eu já fiz, com milhões de usuários.
 4. **Experiência**: os números e a trajetória por trás desses apps.
-5. **Projeto em destaque**: o mesmo cuidado, num projeto menor.
+5. **Projeto em destaque**: trabalho entregue de verdade, com o Atelier Mareh.
 6. **Como trabalho**: uma alternância entre Consultor e Colaborador, com as etapas passando uma por uma.
 7. **Contato**: o convite para conversar.
 
@@ -181,3 +181,16 @@ Os ícones de Itaú, iti, Itaú Empresas, Domino's e Porto aparecem porque traba
 A seção `#formacao` lista Fatec, FIA (duas pós, cada uma em um card), EBAC e o certificado de inglês da EF (B2, conforme o certificado). Logo abaixo, a faixa de tecnologias passa continuamente (`.stackband`, CSS puro; pausa com o mouse e fica estática com movimento reduzido). O botão do WhatsApp fica fixo no canto inferior direito (`.wa-fab.lq` precisa de `position:fixed`, porque o `.lq` do liquid-glass define `relative`).
 
 A seção de projetos agora é um carrossel (ver `design-system/README.md`). A navbar ganhou o item "Formação".
+
+## Camada v2: o que ela acrescenta
+
+Os arquivos `css/v2.css` e `design-system/v2.js` carregam por último e guardam tudo o que é desta camada, para ficar fácil de achar e de remover.
+
+- **Modo claro próprio.** Fundo linho esverdeado, tinta verde-escura e ondas em olive, no lugar do escuro invertido.
+- **Ícones de duas camadas.** Cada ícone de serviço ganha uma camada de cor deslocada atrás do traço.
+- **Progresso na navbar.** Uma linha fina em olive que cresce com a rolagem.
+- **Estados nos modais.** Indicador enquanto carrega, aviso com "Tentar de novo" se a janela não abrir, e a inicial do nome no lugar de uma imagem que falhou.
+- **Tema lembrado.** O tema escolhido fica em `localStorage` (`lg.mode`), como o idioma já ficava.
+- **Easter egg.** Cinco cliques rápidos no logo soltam confete.
+- **iOS Interview Challenges** é um projeto de educação e fica no carrossel de Projetos.
+- **3D sob o reveal.** Cards que também entram com `.rv` tinham a inclinação cancelada por `.rv.in { transform: none }`. A regra `.js .rv.in.fx-tilt.is-active` em `effects.css` devolve a inclinação.

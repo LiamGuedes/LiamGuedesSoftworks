@@ -54,3 +54,6 @@ h1,h2,h3,.ngrid b,.caps b,.more b,.md-app b{font-family:var(--font-display)}
 h1,h2,h3{text-wrap:balance}
 /* Bricolage is wider than Inter, so the tight tracking tuned for Inter is relaxed on the large sizes */
 h2{letter-spacing:-.03em}
+
+/* keep the horizontal clip on the page itself: when only the body has it, it is handed to the viewport, and Safari lets the page pan sideways */
+html{overflow-x:hidden;overflow-x:clip}

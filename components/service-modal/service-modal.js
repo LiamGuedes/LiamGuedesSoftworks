@@ -39,6 +39,11 @@
   const slot = n => win.querySelector(`[data-slot="${n}"]`);
   function fill(art, d) {
     slot('art').innerHTML = art;
+    slot('art').querySelectorAll('img').forEach(img => {
+      const box = img.parentElement, fail = () => { box.classList.remove('is-wait'); img.remove(); const f = document.createElement('span'); f.className = 'md-imgfail'; f.setAttribute('aria-hidden', 'true'); f.textContent = (d.title || '?').trim().charAt(0); box.append(f); };
+      if (img.complete) { if (!img.naturalWidth) fail(); return; }
+      box.classList.add('is-wait'); img.addEventListener('load', () => box.classList.remove('is-wait'), { once: true }); img.addEventListener('error', fail, { once: true });
+    });
     slot('title').textContent = d.title; slot('lead').textContent = d.lead;
     slot('howLabel').textContent = d.howLabel; slot('getLabel').textContent = d.getLabel;
     const list = (n, labelN, arr) => { arr = arr || []; slot(n).innerHTML = arr.map(x => `<li>${esc(x)}</li>`).join(''); const show = arr.length ? '' : 'none'; slot(n).style.display = show; if (labelN) slot(labelN).style.display = show; };
@@ -78,7 +83,15 @@
     async open(opts) {
       if (state && state.closing) state.done();
       if (state) return;
-      try { await load(); } catch (e) { console.warn('service-modal: could not load service-modal.html (needs http/https)', e); return; }
+      const busy = !tpl && opts.from && opts.from.closest ? opts.from.closest('button,article,a') : null;
+      if (busy) { busy.setAttribute('aria-busy', 'true'); busy.classList.add('is-loading'); }
+      try { await load(); }
+      catch (e) {
+        console.warn('service-modal: could not load service-modal.html (needs http/https)', e);
+        if (window.LGToast) LGToast(LGT().err, { label: LGT().retry, action: () => LGModal.open(opts) });
+        return;
+      }
+      finally { if (busy) { busy.removeAttribute('aria-busy'); busy.classList.remove('is-loading'); } }
       if (state && state.closing) state.done();
       if (state) return;
       mount();

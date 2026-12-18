@@ -68,6 +68,7 @@ Cada tema define só tokens de cor semânticos. Por isso dá para trocar a palet
 - `.fx-btn`: botão de vidro oliva com brilho e reflexo no hover.
 - `.fx-neon`: luz que corre pela borda dos cards.
 - `.fx-tilt` (com `effects.js`): inclinação 3D seguindo o mouse. Com `data-fx-zone`, o card segue o ponteiro por posição, para cards que ficam por baixo de outro conteúdo. `.is-active` acende a borda como o hover.
+- `.fx-tilt` sob `.rv`: a regra `.js .rv.in.fx-tilt.is-active` (effects.css) mantém a inclinação em cards que também entram na rolagem.
 - `.fx-glass`, `.fx-glow-text`, `.fx-ambient`: vidro, título em degradê e brilho de fundo.
 - `canvas.fx-waves` (com `pixel-waves.js`): ondas de círculos; as cores vêm do token `--wave-colors`.
 
@@ -140,7 +141,7 @@ A página sempre abre no topo, no hero: a restauração de rolagem do navegador 
 
 ## Serviços em cards (`service-rail.css` / `.js`)
 
-Cada um dos dez serviços tem o seu card, com ícone, título, texto e tags. Os cards correm devagar da direita para a esquerda, sem fim. A fileira para quando o mouse passa por cima, quando o foco do teclado entra nela e quando o dedo toca. Com movimento reduzido, a fileira não corre sozinha e dá para arrastar ou rolar.
+Cada um dos nove serviços tem o seu card, com ícone, título, texto e tags. Os cards correm devagar da direita para a esquerda, sem fim. A fileira para quando o mouse passa por cima, quando o foco do teclado entra nela e quando o dedo toca. Com movimento reduzido, a fileira não corre sozinha e dá para arrastar ou rolar.
 
 A fileira tem duas cópias dos cards. O ponto de recomeço é medido pela distância entre a primeira cópia e a segunda, então não há salto, e as duas cópias têm o mesmo efeito de hover e inclinação.
 

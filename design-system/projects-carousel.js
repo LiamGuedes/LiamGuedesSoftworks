@@ -3,7 +3,7 @@
    - each slide scales/fades by how close it is to the front (--a) and shifts a
      little for parallax (--o), driven by the scroll position;
    - mouse drag, arrow buttons, dots and ← → keys;
-   - the browser frame on the first slide cycles through real screenshots;
+   - the browser frame on the first slide shows a static screenshot (no zoom);
    - reduced motion: no scaling, parallax or cycling, jumps instead of gliding.
    Markup: .pj-car > ul.pj-track > li.pj-slide, plus .pj-dot, .pj-prev, .pj-next. */
 (() => {
@@ -73,7 +73,7 @@
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
 
   /* screenshots on the first slide */
-  const shots = [...car.querySelectorAll('.pj-shots img')];
+  const shots = [...car.querySelectorAll('.pj-a .pj-shots img')];
   let si = 0, timer = 0, visible = false, hover = false;
   const show = i => { si = (i + shots.length) % shots.length; shots.forEach((im, k) => im.classList.toggle('on', k === si)); };
   function cycle() {

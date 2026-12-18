@@ -1,0 +1,85 @@
+/* ================================================================
+   v2 preview: light palette of its own, giant outlined titles, broken grid,
+   navbar progress, toast, demo app, custom icons, image states.
+   Loaded after every other stylesheet.
+   ================================================================ */
+
+/* ---------- Design 6: light mode with its own palette (sage linen + deep olive ink) ---------- */
+:root[data-mode="light"]{
+  --bg-rgb:246 247 240;
+  --color-bg:#f6f7f0;
+  --color-surface:#eceee0;
+  --color-surface-alt:#eef0e3;
+  --color-surface-highlight:#e8ebd9;
+  --color-header:rgb(246 247 240/.74);
+  --color-text:#1c2115;
+  --color-text-secondary:#363d2a;
+  --color-text-muted:#4f5642;
+  --color-text-faint:#8a917b;
+  --color-border:rgb(34 40 22/.14);
+  --color-control:#e2e6d0;
+  --color-control-hover:#d6dcc0;
+  --color-bg-inverse:#20261a;
+  --color-surface-inverse:#2d3524;
+  --color-text-inverse-muted:#bcc3a9;
+  --color-accent-strong:#5d6439;
+  --glow-b:#6f7a3d;
+  --glow-text-from:#1c2115;
+  --glass:rgb(250 251 244/.68);
+  --glass-border:rgb(34 40 22/.1);
+  --wave-colors:#d3d9ad,#aab56b,#818c43,#575f2a,#2e3516;
+  --wave-light:radial-gradient(45% 50% at 18% 78%,rgb(190 200 130/.4),transparent 70%),radial-gradient(40% 45% at 86% 18%,rgb(231 235 205/.85),transparent 70%);
+  --btn-border:rgb(93 100 57/.5);
+  --btn-text:#2f3519;
+}
+:root[data-mode="light"] .ft{--veil-rgb:232 235 217}
+:root[data-mode="light"] .rl-card,:root[data-mode="light"] .ways li,:root[data-mode="light"] .ngrid li,:root[data-mode="light"] .tl li,:root[data-mode="light"] .os,:root[data-mode="light"] .more li,:root[data-mode="light"] .ws-card,:root[data-mode="light"] .pj-card{background:var(--color-surface)}
+:root[data-mode="light"] .mq-t li{background:var(--color-surface)}
+
+/* ---------- Projetos: só o slide ativo aparece, sem vizinho cortado na borda (mobile e desktop) ---------- */
+.pj-slide{flex-basis:min(984px,calc(100vw - 2 * var(--pj-pad)));opacity:var(--a,1);transition:opacity .25s,transform .4s}
+.pj-slide:not(.is-on){pointer-events:none}
+@media(max-width:760px){.pj-track{align-items:flex-start}.pj-card{height:auto}}
+
+/* ---------- Design 3: custom two-tone icons (offset colour plate under the line) ---------- */
+.rl-card .ico{background:linear-gradient(145deg,rgb(var(--olive-rgb)/.22),rgb(var(--olive-rgb)/.06));box-shadow:inset 0 0 0 1px rgb(var(--olive-rgb)/.3)}
+.rl-card .ico .a{fill:rgb(var(--olive-rgb)/.55);stroke:none;transform:translate(2px,2px)}
+:root[data-mode="light"] .rl-card .ico .a{fill:rgb(var(--olive-rgb)/.55)}
+
+/* ---------- Usability 2: page progress inside the navbar ---------- */
+.ni-prog{position:absolute;left:22px;right:22px;bottom:3px;height:2px;border-radius:2px;pointer-events:none;
+  background:linear-gradient(90deg,rgb(var(--olive-rgb)/.4),var(--olive));transform:scaleX(0);transform-origin:0 50%;opacity:.9;will-change:transform}
+.is-island .ni-prog,.nav-island.is-island .ni-prog{left:16px;right:16px}
+
+/* ---------- Usability 3: toast and image states ---------- */
+.lg-toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));z-index:120;translate:-50% 0;display:flex;align-items:center;gap:14px;max-width:min(92vw,460px);
+  padding:12px 14px 12px 18px;border-radius:var(--radius-pill,999px);background:var(--color-bg-inverse);color:var(--color-text-inverse);font-size:15px;line-height:1.35;
+  box-shadow:0 20px 50px -18px rgb(0 0 0/.55),0 0 0 1px rgb(var(--olive-rgb)/.4);animation:v2-toast .35s var(--ease-out) both}
+.lg-toast[hidden]{display:none}
+.lg-toast button{flex:none;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--olive);color:#1f2417;font:600 14px var(--font-sans);cursor:pointer}
+@keyframes v2-toast{from{opacity:0;translate:-50% 14px}}
+[aria-busy="true"].is-loading{cursor:progress}
+[aria-busy="true"].is-loading::after{content:"";position:absolute;inset:auto 50% 50% auto;width:22px;height:22px;margin:0 -11px -11px 0;border-radius:50%;border:2.5px solid rgb(var(--olive-rgb)/.3);border-top-color:var(--olive);animation:v2-spin .8s linear infinite;z-index:5}
+@keyframes v2-spin{to{rotate:360deg}}
+img.img-off{visibility:hidden}
+.md-art .is-wait{position:relative;background:linear-gradient(100deg,transparent 30%,rgb(var(--olive-rgb)/.22) 50%,transparent 70%) 0 0/200% 100%,rgb(var(--olive-rgb)/.1);animation:v2-shim 1.2s linear infinite}
+.md-art .is-wait img{opacity:0}
+@keyframes v2-shim{to{background-position:-200% 0}}
+.md-imgfail{display:grid;place-items:center;width:100%;height:100%;min-height:96px;font:800 56px var(--font-display);color:var(--olive);background:rgb(var(--olive-rgb)/.14);border-radius:inherit}
+@media(prefers-reduced-motion:reduce){.md-art .is-wait,[aria-busy="true"].is-loading::after{animation:none}}
+
+/* ---------- Projects: iOS Interview Challenges slide ---------- */
+.pj-gh{background:#fff}
+
+/* Performance: blur de fundo em cada item de lista repinta o vidro a cada frame de rolagem; o fundo já é opaco o bastante */
+.ways li{-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* Botões de Etapas: o texto do detalhe (z-index 1) cobria os controles do card; ele não tem nada clicável */
+.js .ws-detail{pointer-events:none}
+.js .ws-ctl{pointer-events:auto}
+
+
+/* Projetos: janela do mock estática, sem zoom nem deslocamento, e sem cortar a imagem */
+.pj-frame{translate:none}
+.pj-shots img,.pj-shots img.on{transform:none;animation:none;object-fit:contain;transition:none}
+.pj-shots img{opacity:0}.pj-shots img.on{opacity:1}

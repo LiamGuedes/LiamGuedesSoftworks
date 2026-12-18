@@ -30,7 +30,7 @@
   function cardHtml(k, c, clone) {
     const d = c[k];
     return `<li class="rl-slot"${clone ? ' aria-hidden="true"' : ''}><article class="rl-card fx-neon fx-tilt">
-      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg></span>
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="a">${ICON[k]}</g>${ICON[k]}</svg></span>
       <h3>${d.t}</h3><p>${d.p}</p><div class="tags">${d.tags.map(x => `<span>${x}</span>`).join('')}</div></article></li>`;
   }
 

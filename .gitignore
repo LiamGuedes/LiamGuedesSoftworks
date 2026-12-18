@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Session logs, terminal transcripts and temporary archives: never part of the site
+*.log
+*.tar
+*.tgz
+tmux-transcript.txt
+20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*.txt
+_t.tgz
+_x.tgz
